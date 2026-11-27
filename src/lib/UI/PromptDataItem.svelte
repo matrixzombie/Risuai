@@ -100,7 +100,32 @@
         if(promptItem.type === 'chatML'){
             return 'ChatML'
         }
+        if(promptItem.type === 'cache'){
+            return language.cachePoint
+        }
         return ""
+    }
+
+    function getPromptPosition(){
+        const index = displayIndex >= 0 ? displayIndex : currentIndex
+        return index >= 0 ? index + 1 : 1
+    }
+
+    function getPromptLabel(){
+        const name = getName(promptItem) || "Prompt block"
+        let specialLabel = ""
+        if(promptItem.type === 'plain' || promptItem.type === 'jailbreak' || promptItem.type === 'cot'){
+            if(promptItem.type2 === 'main'){
+                specialLabel = language.mainPrompt
+            }else if(promptItem.type2 === 'globalNote'){
+                specialLabel = language.globalNote
+            }
+        }
+        return `prompt block ${getPromptPosition()}, ${name}${specialLabel ? `, ${specialLabel}` : ""}`
+    }
+
+    function getFieldId(field: string){
+        return `prompt-block-${currentIndex}-${field}`
     }
 
     function replacePrompt(prompt:PromptItem){
@@ -227,17 +252,19 @@
             openedItemIndices = newIndices
         }}
     >
-        <span>{getName(promptItem)}</span>
+        <button type="button" class="text-left" aria-expanded={isOpened} aria-label={`${isOpened ? "Collapse" : "Expand"} ${getPromptLabel()}`}>
+            {getName(promptItem)}
+        </button>
         <div class="flex flex-1 justify-end">
-            <button aria-label="Close" onclick={(e) => {
+            <button type="button" aria-label={`Remove ${getPromptLabel()}`} onclick={(e) => {
                 e.stopPropagation()
                 onRemove()
             }}><XIcon /></button>
-            <button aria-label="Move down" onclick={(e) => {
+            <button type="button" aria-label={`Move ${getPromptLabel()} down`} onclick={(e) => {
                 e.stopPropagation()
                 moveDown()
             }}><ArrowDown /></button>
-            <button aria-label="Move up" onclick={(e) => {
+            <button type="button" aria-label={`Move ${getPromptLabel()} up`} onclick={(e) => {
                 e.stopPropagation()
                 moveUp()
             }}><ArrowUp /></button>
@@ -246,10 +273,10 @@
     {#if isOpened}
 
     
-        <span class="mt-6">{language.name}</span>
-        <TextInput bind:value={promptItem.name} />
-        <span class="mt-2">{language.type} </span>
-        <SelectInput bind:value={promptItem.type} onchange={() => {
+        <label class="mt-6" for={getFieldId("name")}>{language.name}</label>
+        <TextInput id={getFieldId("name")} bind:value={promptItem.name} />
+        <label class="mt-2" for={getFieldId("type")}>{language.type}</label>
+        <SelectInput id={getFieldId("type")} bind:value={promptItem.type} onchange={() => {
             if(promptItem.type === 'plain' || promptItem.type === 'jailbreak' || promptItem.type === 'cot'){
                 promptItem.text = ""
                 promptItem.role = "system"
@@ -284,30 +311,30 @@
         </SelectInput>
 
         {#if promptItem.type === 'plain' || promptItem.type === 'jailbreak' || promptItem.type === 'cot'}
-            <span>{language.specialType}</span>
-            <SelectInput bind:value={promptItem.type2}>
+            <label for={getFieldId("special-type")}>{language.specialType}</label>
+            <SelectInput id={getFieldId("special-type")} bind:value={promptItem.type2}>
                 <OptionInput value="normal">{language.noSpecialType}</OptionInput>
                 <OptionInput value="main">{language.mainPrompt}</OptionInput>
                 <OptionInput value="globalNote">{language.globalNote}</OptionInput>
             </SelectInput>
-            <span>{language.prompt}</span>
-            <TextAreaInput highlight bind:value={promptItem.text} />
-            <span>{language.role}</span>
-            <SelectInput bind:value={promptItem.role}>
+            <label for={getFieldId("prompt")}>{language.prompt}</label>
+            <TextAreaInput id={getFieldId("prompt")} ariaLabel={`${language.prompt} for ${getPromptLabel()}`} highlight bind:value={promptItem.text} />
+            <label for={getFieldId("role")}>{language.role}</label>
+            <SelectInput id={getFieldId("role")} bind:value={promptItem.role}>
                 <OptionInput value="user">{language.user}</OptionInput>
                 <OptionInput value="bot">{language.character}</OptionInput>
                 <OptionInput value="system">{language.systemPrompt}</OptionInput>
             </SelectInput>
         {/if}
         {#if promptItem.type === 'chatML'}
-            <span>{language.prompt}</span>
-            <TextAreaInput highlight bind:value={promptItem.text} />
+            <label for={getFieldId("prompt")}>{language.prompt}</label>
+            <TextAreaInput id={getFieldId("prompt")} ariaLabel={`${language.prompt} for ${getPromptLabel()}`} highlight bind:value={promptItem.text} />
         {/if}
         {#if promptItem.type === 'cache'}
-            <span>{language.depth}</span>
-            <NumberInput bind:value={promptItem.depth} />
-            <span>{language.role}</span>
-            <SelectInput bind:value={promptItem.role}>
+            <label for={getFieldId("depth")}>{language.depth}</label>
+            <NumberInput id={getFieldId("depth")} bind:value={promptItem.depth} />
+            <label for={getFieldId("role")}>{language.role}</label>
+            <SelectInput id={getFieldId("role")} bind:value={promptItem.role}>
                 <OptionInput value="all">{language.all}</OptionInput>
                 <OptionInput value="user">{language.user}</OptionInput>
                 <OptionInput value="assistant">{language.character}</OptionInput>
@@ -316,18 +343,18 @@
         {/if}
         {#if promptItem.type === 'chat'}
             {#if promptItem.rangeStart !== -1000}
-                <span>{language.rangeStart}</span>
-                <NumberInput bind:value={promptItem.rangeStart} />
-                <span>{language.rangeEnd}</span>
+                <label for={getFieldId("range-start")}>{language.rangeStart}</label>
+                <NumberInput id={getFieldId("range-start")} bind:value={promptItem.rangeStart} />
+                <label for={getFieldId("range-end")}>{language.rangeEnd}</label>
                 {#if promptItem.rangeEnd === 'end'}
-                    <NumberInput value={0} marginBottom  disabled/>
+                    <NumberInput id={getFieldId("range-end")} value={0} marginBottom  disabled/>
                     <CheckInput name={language.untilChatEnd} check={true} onChange={() => {
                         if(promptItem.type === 'chat'){
                             promptItem.rangeEnd = 0
                         }
                     }} />
                 {:else}
-                    <NumberInput bind:value={promptItem.rangeEnd} marginBottom />
+                    <NumberInput id={getFieldId("range-end")} bind:value={promptItem.rangeEnd} marginBottom />
                     <CheckInput name={language.untilChatEnd} check={false} onChange={() => {
                         if(promptItem.type === 'chat'){
                             promptItem.rangeEnd = 'end'
@@ -341,8 +368,8 @@
             <CheckInput name={language.advanced} check={promptItem.rangeStart !== -1000} onChange={chatPromptChange} className="my-2"/>
         {/if}
         {#if promptItem.type === 'authornote'}
-            <span>{language.defaultPrompt}</span>
-            <TextInput bind:value={promptItem.defaultText} />
+            <label for={getFieldId("default-prompt")}>{language.defaultPrompt}</label>
+            <TextInput id={getFieldId("default-prompt")} bind:value={promptItem.defaultText} />
         {/if}
         {#if promptItem.type === 'persona' || promptItem.type === 'description' || promptItem.type === 'authornote' || promptItem.type === 'memory'}
             {#if !promptItem.innerFormat}
@@ -352,8 +379,8 @@
                     }
                 }} />
             {:else}
-                <span>{language.innerFormat}</span>
-                <TextAreaInput highlight bind:value={promptItem.innerFormat}/>
+                <label for={getFieldId("inner-format")}>{language.innerFormat}</label>
+                <TextAreaInput id={getFieldId("inner-format")} ariaLabel={`${language.innerFormat} for ${getPromptLabel()}`} highlight bind:value={promptItem.innerFormat}/>
                 <CheckInput name={language.customInnerFormat} check={true} className="mt-2" onChange={() => {
                     if(promptItem.type === 'persona' || promptItem.type === 'description' || promptItem.type === 'authornote' || promptItem.type === 'memory'){
                         promptItem.innerFormat = null
@@ -362,8 +389,8 @@
             {/if}
         {/if}
         {#if hasPromptBlockRole(promptItem)}
-            <span>{language.role}</span>
-            <SelectInput value={promptItem.role2 ?? 'system'} onchange={(event) => {
+            <label for={getFieldId("role")}>{language.role}</label>
+            <SelectInput id={getFieldId("role")} value={promptItem.role2 ?? 'system'} onchange={(event) => {
                 if(hasPromptBlockRole(promptItem)){
                     promptItem.role2 = event.currentTarget.value as PromptRole
                 }

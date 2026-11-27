@@ -1,4 +1,5 @@
 <select
+    id={id}
     class={"risu-select risu-field border border-darkborderc focus:border-borderc rounded-md shadow-xs text-textcolor bg-transparent focus:ring-borderc focus:ring-2 focus:outline-hidden transition-colors duration-200" + ((className) ? (' ' + className) : '')}
     class:text-sm={size === 'sm'}
     class:text-md={size === 'md'}
@@ -18,6 +19,7 @@
 <script lang="ts">
     interface Props {
         value: string | number;
+        id?: string;
         className?: string;
         size?: 'sm'|'md'|'lg'|'xl';
         children?: import('svelte').Snippet;
@@ -28,6 +30,7 @@
 
     let {
         value = $bindable(),
+        id = undefined,
         className = "",
         size = 'md',
         children,

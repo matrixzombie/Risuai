@@ -242,7 +242,7 @@
         {/key}
     </div>
 
-    <button aria-label="Add" class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
+    <button aria-label="Add prompt block" class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
         let value = DBState.db.promptTemplate ?? []
         value.push({
             type: "plain",

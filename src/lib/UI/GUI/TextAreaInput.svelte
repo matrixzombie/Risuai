@@ -45,7 +45,7 @@
             class:py-2={padding}
             {autocomplete}
             {placeholder}
-            aria-label={placeholder || undefined}
+            aria-label={ariaLabel || placeholder || undefined}
             id={id}
             bind:value={value}
             oninput={(e) => {
@@ -119,6 +119,8 @@
         }}
         role="textbox"
         tabindex="0"
+        id={id}
+        aria-label={ariaLabel || placeholder || undefined}
         oninput={(e) => {
             autoComplete()
         }}
@@ -149,6 +151,7 @@
         size?: 'xs'|'sm'|'md'|'lg'|'xl'|'default';
         autocomplete?: 'on'|'off';
         placeholder?: string;
+        ariaLabel?: string;
         value: string;
         id?: string;
         padding?: boolean;
@@ -167,6 +170,7 @@
         size = 'default',
         autocomplete = 'off',
         placeholder = '',
+        ariaLabel = '',
         value = $bindable(),
         id = undefined,
         padding = true,
