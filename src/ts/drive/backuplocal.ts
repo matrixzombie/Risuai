@@ -547,10 +547,21 @@ export function LoadLocalBackup(){
                 }
                 catch (e) {
                     console.error('Failed to decrypt database backup:', e)
-                    alertError('Failed to decrypt database backup, will attempt to load it without decryption.')
+                    alertError('This backup was encrypted by the original RisuAI site, and its decryption service refused the request from this site. On the original site, use "Save Partial Backup Locally" instead, then load that file here.')
+                    return
                 }
             }
-            const { database: dbData, kv: kvData } = await decodeRisuSave(db);
+            let dbData: Awaited<ReturnType<typeof decodeRisuSave>>['database']
+            let kvData: Awaited<ReturnType<typeof decodeRisuSave>>['kv']
+            try {
+                const decoded = await decodeRisuSave(db);
+                dbData = decoded.database
+                kvData = decoded.kv
+            } catch (e) {
+                console.error('Failed to decode database backup:', e)
+                alertError('Failed to read this backup file. It may be corrupted, or it may be an encrypted backup from the original RisuAI site. On the original site, use "Save Partial Backup Locally" instead, then load that file here.')
+                return
+            }
             const restorePendingPluginItem = async (key: string) => {
                 if(!pendingPluginColdStorage.has(key)){
                     return
