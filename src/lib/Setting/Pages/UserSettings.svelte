@@ -63,10 +63,8 @@
 </Button>
 
 <Button
-    onclick={async () => {
-        if((await alertConfirm(language.backupLoadConfirm)) && (await alertConfirm(language.backupLoadConfirm2))){
-            LoadLocalBackup()
-        }
+    onclick={() => {
+        LoadLocalBackup()
     }} className="mt-2">
     {language.loadBackupLocal}
 </Button>

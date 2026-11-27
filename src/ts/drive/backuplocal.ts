@@ -420,6 +420,10 @@ export function LoadLocalBackup(){
                 input.remove();
                 return;
             }
+            if(!await alertConfirm(language.backupLoadConfirm) || !await alertConfirm(language.backupLoadConfirm2)){
+                input.remove();
+                return;
+            }
             const file = input.files[0];
             input.remove();
 
@@ -619,6 +623,8 @@ export function LoadLocalBackup(){
             alertNormal('Success');
         };
 
+        input.style.display = 'none';
+        document.body.appendChild(input);
         input.click();
     } catch (error) {
         console.error(error);
