@@ -15,7 +15,7 @@
     <button aria-label="Open GitHub" onclick={() => {
       openURL("https://github.com/kwaroran/risuAI")
     }}>
-      <img src="/icon/github-mark-white.svg" width="24" alt="github" />
+      <img src={`${import.meta.env.BASE_URL}icon/github-mark-white.svg`} width="24" alt="github" />
     </button>
   {/if}
   <button aria-label="Open RisuAI website" class="text-textcolor" onclick={() => {

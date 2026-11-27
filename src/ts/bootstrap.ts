@@ -276,13 +276,17 @@ export async function loadData() {
  * Registers the service worker and initializes it.
  */
 async function registerSw() {
-    await navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, {
-        scope: import.meta.env.BASE_URL
-    });
-    await sleep(100);
-    const da = await fetch(`${import.meta.env.BASE_URL}sw/init`);
-    if (!(da.status >= 200 && da.status < 300)) {
-        location.reload();
+    try {
+        await navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, {
+            scope: import.meta.env.BASE_URL
+        });
+        await sleep(100);
+        const da = await fetch(`${import.meta.env.BASE_URL}sw/init`);
+        if (!(da.status >= 200 && da.status < 300)) {
+            location.reload();
+        }
+    } catch {
+        setUsingSw(false);
     }
 }
 
