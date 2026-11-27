@@ -131,7 +131,7 @@
                 <span>{value.comment.length === 0 ? value.key.length === 0 ? "Unnamed Lore" : value.key : value.comment}</span>
             {/if}
         </button>
-        <button
+        <button aria-label="Toggle always active"
             class="mr-1"
             class:text-textcolor2={!value.alwaysActive}
             class:text-textcolor={value.alwaysActive}
@@ -152,7 +152,7 @@
                 <LinkIcon size={20} />
             {/if}
         </button>
-        <button class="valuer" onclick={async () => {
+        <button aria-label="Close" class="valuer" onclick={async () => {
             let shouldRemove = true;
             if (value.mode === 'folder' && externalLoreBooks.some(e => e.folder === value.key)) {
                 const firstConfirm = await alertConfirm(language.folderRemoveConfirm);
@@ -179,7 +179,7 @@
             <BookCopyIcon size={20} class="mr-1" />
             <span>{getParentLoreName(value)}</span>
         </button>
-        <button class="valuer" onclick={async () => {
+        <button aria-label="Close" class="valuer" onclick={async () => {
             const d = await alertConfirm(language.removeConfirm + getParentLoreName(value))
             if(d){
                 if(!open){
@@ -203,7 +203,7 @@
             </div>
             
             <div class="mt-2 flex gap-1 risu-icon-row">
-                <button class="text-textcolor2 hover:text-textcolor" onclick={() => {
+                <button aria-label="Add lorebook entry" class="text-textcolor2 hover:text-textcolor" onclick={() => {
                     externalLoreBooks.push({
                         key: '',
                         comment: '',

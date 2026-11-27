@@ -82,7 +82,7 @@
 <div class="w-full flex justify-center mt-4 mb-2">
     <div class="flex items-stretch w-2xl max-w-full risu-search-bar">
         <input bind:value={search} class="peer focus:border-textcolor transition-colors outline-hidden text-textcolor p-2 min-w-0 border border-r-0 bg-transparent rounded-md rounded-r-none input-text text-xl grow ml-4 border-darkborderc resize-none overflow-y-hidden overflow-x-hidden max-w-full">
-            <button
+            <button aria-label="Search characters"
             onclick={() => {
                 if(sort === 'random' || sort === 'recommended'){
                     sort = ''
@@ -94,7 +94,7 @@
         >
             <SearchIcon />
         </button>
-        <button
+        <button aria-label="Search options"
             onclick={(e) => {
                 menuOpen = true
             }}
@@ -192,7 +192,7 @@
 {#if sort !== 'random' && sort !== 'recommended'}
     <div class="w-full flex justify-center">
         <div class="flex">
-            <button class="bg-darkbg h-14 w-14 min-w-14 rounded-lg flex justify-center items-center hover:ring-3 transition-shadow" onclick={() => {
+            <button aria-label="Previous page" class="bg-darkbg h-14 w-14 min-w-14 rounded-lg flex justify-center items-center hover:ring-3 transition-shadow" onclick={() => {
                 if(page > 0){
                     page -= 1
                     getHub()
@@ -200,10 +200,10 @@
             }}>
                 <ArrowLeft />
             </button>
-            <button class="bg-darkbg h-14 w-14 min-w-14 rounded-lg ml-2 flex justify-center items-center transition-shadow">
+            <button aria-label={`Go to page ${page + 1}`} class="bg-darkbg h-14 w-14 min-w-14 rounded-lg ml-2 flex justify-center items-center transition-shadow">
                 <span>{page + 1}</span>
             </button>
-            <button class="bg-darkbg h-14 w-14 min-w-14 rounded-lg ml-2 flex justify-center items-center hover:ring-3 transition-shadow" onclick={() => {
+            <button aria-label="Next page" class="bg-darkbg h-14 w-14 min-w-14 rounded-lg ml-2 flex justify-center items-center hover:ring-3 transition-shadow" onclick={() => {
                 page += 1
                 getHub()
             }}>
@@ -228,7 +228,7 @@
 
 {#if menuOpen}
     <!-- svelte-ignore a11y_click_events_have_key_events -->
-    <div class="top-0 left-0 z-50 fixed w-full h-full bg-black/50 flex justify-center items-center" role="button" tabindex="0" onclick={() => {
+    <div class="top-0 left-0 z-50 fixed w-full h-full bg-black/50 flex justify-center items-center" role="button" aria-label="Close dialog" tabindex="0" onclick={() => {
         menuOpen = false
     }}>
         <div class="max-w-full bg-darkbg rounded-md flex flex-col gap-4 overflow-y-auto p-4">
@@ -236,7 +236,7 @@
                 <span>
                     Menu
                 </span>
-                <button class="float-right text-textcolor2 hover:text-green-500" onclick={() => {menuOpen = false}}>
+                <button aria-label="Close" class="float-right text-textcolor2 hover:text-green-500" onclick={() => {menuOpen = false}}>
                     <XIcon />
                 </button>
             </h1>

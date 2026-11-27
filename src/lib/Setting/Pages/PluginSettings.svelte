@@ -51,7 +51,7 @@
                 {/if}
             </div>
             {#if plugin.version === 2 || plugin.version === "2.1"}
-                <button class="text-yellow-400 hover:gray-200 cursor-pointer" onclick={() => {
+                <button aria-label="Show warning" class="text-yellow-400 hover:gray-200 cursor-pointer" onclick={() => {
                     alertMd(language.pluginV2Warning);
                 }} >
                     <TriangleAlert />
@@ -77,7 +77,7 @@
             {#if plugin.updateURL}
                 {#await checkPluginUpdate(plugin) then updateInfo}
                     {#if updateInfo}
-                        <button
+                        <button aria-label="Add"
                             class="text-green-400 hover:gray-200 cursor-pointer"
                             onclick={async () => {
                                 const v = await alertConfirm(
@@ -94,7 +94,7 @@
                 {/await}
             {/if}
 
-            <button
+            <button aria-label={plugin.enabled ? "Disable plugin" : "Enable plugin"}
                 class="textcolor2 hover:gray-200 cursor-pointer"
                 onclick={async (e) => {
                     plugin.enabled = !plugin.enabled
@@ -111,7 +111,7 @@
             </button>
 
             <!--Also, remove button.-->
-            <button
+            <button aria-label="Delete"
                 class="textcolor2 hover:gray-200 cursor-pointer"
                 onclick={async () => {
                     const v = await alertConfirm(
@@ -242,7 +242,7 @@
     {/each}
 </div>
 <div class="text-textcolor2 mt-2 flex gap-2 risu-icon-row">
-    <button
+    <button aria-label="Add"
         onclick={() => {
             importPlugin()
         }}
@@ -251,7 +251,7 @@
         <PlusIcon />
     </button>
 
-    <button
+    <button aria-label="View code"
         onclick={async () => {
             const v = parseInt(await alertSelect([
                 "Import plugin with hot reload",

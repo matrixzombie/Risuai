@@ -100,7 +100,7 @@
         <h2 class="text-lg font-semibold text-zinc-300">
           {language.hypaV3Modal.tagManagerTitle.replace("{0}", (tagManagerState.currentSummaryIndex + 1).toString())}
         </h2>
-        <button
+        <button aria-label="Close"
           class="p-2 text-zinc-400 hover:text-zinc-200 transition-colors"
           onclick={closeTagManager}
         >
@@ -139,13 +139,13 @@
                   bind:value={tagManagerState.editingTag}
                   onkeydown={handleEditTagKeydown}
                 />
-                <button
+                <button aria-label="Save tag"
                   class="p-1.5 text-green-400 hover:text-green-300 transition-colors"
                   onclick={saveEditingTag}
                 >
                   <CheckIcon class="w-4 h-4" />
                 </button>
-                <button
+                <button aria-label="Close"
                   class="p-1.5 text-zinc-400 hover:text-zinc-200 transition-colors"
                   onclick={cancelEditingTag}
                 >
@@ -153,13 +153,13 @@
                 </button>
               {:else}
                 <span class="flex-1 text-sm text-zinc-200">#{tag}</span>
-                <button
+                <button aria-label="Edit tag"
                   class="p-1.5 text-zinc-400 hover:text-zinc-200 transition-colors"
                   onclick={() => startEditTag(tagIndex, tag)}
                 >
                   <SquarePenIcon class="w-4 h-4" />
                 </button>
-                <button
+                <button aria-label="Delete tag"
                   class="p-1.5 text-red-400 hover:text-red-300 transition-colors"
                   onclick={() => removeTag(tagManagerState.currentSummaryIndex, tagIndex)}
                 >

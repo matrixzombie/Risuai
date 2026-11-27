@@ -386,19 +386,19 @@
                         {#if char.type !== 'group'}
                             {#if char.image}
                                 {#await getCharImage(DBState.db.characters[i].image, 'css')}
-                                    <BarIcon onClick={() => {
+                                    <BarIcon label={`Select character ${char.name}`} onClick={() => {
                                         alertStore.set({type: 'none',msg: char.chaId})
                                     }}>
                                         <User/>
                                     </BarIcon>
                                 {:then im} 
-                                    <BarIcon onClick={() => {
+                                    <BarIcon label={`Select character ${char.name}`} onClick={() => {
                                         alertStore.set({type: 'none',msg: char.chaId})
                                     }} additionalStyle={im} />
                                     
                                 {/await}
                             {:else}
-                                <BarIcon onClick={() => {
+                                <BarIcon label={`Select character ${char.name}`} onClick={() => {
                                     alertStore.set({type: 'none',msg: char.chaId})
                                 }}>
                                 <User/>
@@ -586,7 +586,7 @@
             {:else if $alertStore.type === 'addchar'}
                 <div class="w-2xl flex flex-col max-w-full">
 
-                    <button class="border-darkborderc border py-12 px-8 flex rounded-md hover:ring-2 justify-center items-center" onclick={(e) => {
+                    <button aria-label={language.importFromRealm} class="border-darkborderc border py-12 px-8 flex rounded-md hover:ring-2 justify-center items-center" onclick={(e) => {
                         e.stopPropagation()
                         e.preventDefault()
                         alertStore.set({
@@ -602,7 +602,7 @@
                             <ChevronRightIcon />
                         </div>
                     </button>
-                    <button class="border-darkborderc border py-2 px-8 flex rounded-md hover:ring-2 items-center mt-2" onclick={((e) => {
+                    <button aria-label={language.importCharacter} class="border-darkborderc border py-2 px-8 flex rounded-md hover:ring-2 items-center mt-2" onclick={((e) => {
                         e.stopPropagation()
                         e.preventDefault()
                         alertStore.set({
@@ -617,7 +617,7 @@
                             <ChevronRightIcon />
                         </div>
                     </button>
-                    <button class="border-darkborderc border py-2 px-8 flex rounded-md hover:ring-2 items-center mt-2" onclick={(e) => {
+                    <button aria-label={language.createfromScratch} class="border-darkborderc border py-2 px-8 flex rounded-md hover:ring-2 items-center mt-2" onclick={(e) => {
                         e.stopPropagation()
                         e.preventDefault()
                         alertStore.set({
@@ -632,7 +632,7 @@
                             <ChevronRightIcon />
                         </div>
                     </button>
-                    <button class="border-darkborderc border py-2 px-8 flex rounded-md hover:ring-2 items-center mt-2" onclick={(e) => {
+                    <button aria-label={language.createGroup} class="border-darkborderc border py-2 px-8 flex rounded-md hover:ring-2 items-center mt-2" onclick={(e) => {
                         e.stopPropagation()
                         e.preventDefault()
                         alertStore.set({
@@ -647,7 +647,7 @@
                             <ChevronRightIcon />
                         </div>
                     </button>
-                    <button class="border-darkborderc border py-2 px-8 flex rounded-md hover:ring-2 items-center mt-2" onclick={(e) => {
+                    <button aria-label={language.cancel} class="border-darkborderc border py-2 px-8 flex rounded-md hover:ring-2 items-center mt-2" onclick={(e) => {
                         e.stopPropagation()
                         e.preventDefault()
                         alertStore.set({
@@ -665,7 +665,7 @@
                     <h1 class="text-xl mb-4 font-bold">
                         {language.chatOptions}
                     </h1>
-                    <button class="border-darkborderc border py-2 px-8 flex rounded-md hover:ring-2 items-center mt-2" onclick={() => {
+                    <button aria-label={language.createCopy} class="border-darkborderc border py-2 px-8 flex rounded-md hover:ring-2 items-center mt-2" onclick={() => {
                         alertStore.set({
                             type: 'none',
                             msg: '0'
@@ -678,7 +678,7 @@
                             <ChevronRightIcon />
                         </div>
                     </button>
-                    <button class="border-darkborderc border py-2 px-8 flex rounded-md hover:ring-2 items-center mt-2" onclick={() => {
+                    <button aria-label={language.bindPersona} class="border-darkborderc border py-2 px-8 flex rounded-md hover:ring-2 items-center mt-2" onclick={() => {
                         alertStore.set({
                             type: 'none',
                             msg: '1'
@@ -706,7 +706,7 @@
                             </div>
                         </button>
                     {/if}
-                    <button class="border-darkborderc border py-2 px-8 flex rounded-md hover:ring-2 items-center mt-2" onclick={() => {
+                    <button aria-label={language.cancel} class="border-darkborderc border py-2 px-8 flex rounded-md hover:ring-2 items-center mt-2" onclick={() => {
                         alertStore.set({
                             type: 'none',
                             msg: 'cancel'
@@ -723,15 +723,15 @@
 
 {:else if $alertStore.type === 'cardexport'}
     <!-- svelte-ignore a11y_click_events_have_key_events -->
-    <div  class="fixed top-0 left-0 h-full w-full bg-black/50 flex flex-col z-50 items-center justify-center" role="button" tabindex="0" onclick={close}>
-        <div class="bg-darkbg rounded-md p-4 max-w-full flex flex-col w-2xl" role="button" tabindex="0" onclick={(e) => {
+    <div  class="fixed top-0 left-0 h-full w-full bg-black/50 flex flex-col z-50 items-center justify-center" role="button" aria-label="Close dialog" tabindex="0" onclick={close}>
+        <div class="bg-darkbg rounded-md p-4 max-w-full flex flex-col w-2xl" onclick={(e) => {
             e.stopPropagation()
         }}>
             <h1 class="font-bold text-2xl w-full">
                 <span>
                     {language.shareExport}
                 </span>
-                <button class="float-right text-textcolor2 hover:text-green-500" onclick={() => {
+                <button aria-label="Close" class="float-right text-textcolor2 hover:text-green-500" onclick={() => {
                     alertStore.set({
                         type: 'none',
                         msg: JSON.stringify({
@@ -838,7 +838,7 @@
         {/if}
 
         <div class="x-50 right-2 top-2 absolute">
-            <button class="bg-darkbg border-darkborderc border p-2 rounded-md" onclick={() => {
+            <button aria-label="Close" class="bg-darkbg border-darkborderc border p-2 rounded-md" onclick={() => {
                 alertStore.set({
                     type: 'none',
                     msg: ''
@@ -918,7 +918,7 @@
                     }}>
                         {allExpanded ? language.collapseAll : language.expandAll}
                     </Button>
-                    <button class="text-textcolor2 hover:text-textcolor p-1" onclick={() => {
+                    <button aria-label="Close" class="text-textcolor2 hover:text-textcolor p-1" onclick={() => {
                         alertStore.set({ type: 'none', msg: '' })
                     }}>
                         <XIcon />

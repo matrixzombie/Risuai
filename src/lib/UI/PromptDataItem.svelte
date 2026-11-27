@@ -229,15 +229,15 @@
     >
         <span>{getName(promptItem)}</span>
         <div class="flex flex-1 justify-end">
-            <button onclick={(e) => {
+            <button aria-label="Close" onclick={(e) => {
                 e.stopPropagation()
                 onRemove()
             }}><XIcon /></button>
-            <button onclick={(e) => {
+            <button aria-label="Move down" onclick={(e) => {
                 e.stopPropagation()
                 moveDown()
             }}><ArrowDown /></button>
-            <button onclick={(e) => {
+            <button aria-label="Move up" onclick={(e) => {
                 e.stopPropagation()
                 moveUp()
             }}><ArrowUp /></button>

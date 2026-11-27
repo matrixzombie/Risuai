@@ -17,7 +17,7 @@
 <button class={{
     "flex items-center hover:text-blue-500 transition-colors": true,
     [className]: !!className
-}} id={id} onclick={onclick}>
+}} id={id} onclick={onclick} aria-label={name}>
     {@render children?.()}
 
     {#if name}

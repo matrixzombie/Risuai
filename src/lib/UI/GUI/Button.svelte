@@ -1,4 +1,5 @@
 <button
+    aria-label={ariaLabel}
     onclick={onclick}
     {disabled}
     class="{
@@ -28,6 +29,7 @@
         size?: "sm" | "md" | "lg";
         disabled?: boolean;
         children?: import('svelte').Snippet;
+        ariaLabel?: string;
         onclick?: (event: MouseEvent & {
             currentTarget: EventTarget & HTMLButtonElement;
         }) => any
@@ -40,6 +42,7 @@
         size = "md",
         disabled = false,
         children,
-        onclick
+        onclick,
+        ariaLabel
     }: Props = $props();
 </script>

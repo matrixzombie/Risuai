@@ -15,7 +15,7 @@
 
 {#if submenu !== -1}
     <div class="flex w-full rounded-md border border-darkborderc mb-4 risu-seg overflow-x-auto h-16 min-h-16 overflow-y-clip">
-        <button
+        <button aria-label={language.theme}
             onclick={() => {
                 submenu = 0;
             }}
@@ -24,7 +24,7 @@
         >
             <span>{language.theme}</span>
         </button>
-        <button
+        <button aria-label={language.sizeAndSpeed}
             onclick={() => {
                 submenu = 1;
             }}
@@ -33,7 +33,7 @@
         >
             <span>{language.sizeAndSpeed}</span>
         </button>
-        <button
+        <button aria-label={language.others}
             onclick={() => {
                 submenu = 2;
             }}

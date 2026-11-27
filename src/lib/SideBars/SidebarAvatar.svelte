@@ -40,6 +40,7 @@
       oncontextmenu={oncontextmenu}
       onclick={onClick} use:tooltipRight={name}
       role="button"
+      aria-label={name}
       tabindex="0"
       data-char-id={chaId}
 >

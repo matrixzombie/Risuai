@@ -45,6 +45,7 @@
             class:py-2={padding}
             {autocomplete}
             {placeholder}
+            aria-label={placeholder || undefined}
             id={id}
             bind:value={value}
             oninput={(e) => {

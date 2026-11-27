@@ -25,6 +25,7 @@
 
         autocomplete="new-password"
         {placeholder}
+        aria-label={placeholder || undefined}
         id={id}
         type="password"
         bind:value
@@ -58,6 +59,7 @@
 
         {autocomplete}
         {placeholder}
+        aria-label={placeholder || undefined}
         id={id}
         type="text"
         bind:value

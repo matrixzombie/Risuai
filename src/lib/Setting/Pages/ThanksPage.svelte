@@ -38,7 +38,7 @@
 
 <!-- Patreon Button -->
 <div class="flex items-center justify-center rounded-md flex-wrap gap-2">
-    <button class="h-12 w-44" onclick={() => {
+    <button aria-label="Become a patron on Patreon" class="h-12 w-44" onclick={() => {
         openURL("https://www.patreon.com/RisuAI")
     }}>
         <img src="https://c5.patreon.com/external/logo/become_a_patron_button.png" alt="patreon button" class="w-full h-full"/>

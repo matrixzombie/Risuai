@@ -8,28 +8,28 @@
 </script>
 <div class="w-full px-4 h-16 border-b border-b-darkborderc bg-darkbg flex justify-start items-center gap-2">
     {#if $selectedCharID !== -1 && $MobileSideBar > 0}
-        <button onclick={() => {
+        <button aria-label="Back" onclick={() => {
             MobileSideBar.set(0)
         }}>
             <ArrowLeft />
         </button>
         <span class="font-bold text-lg w-2/3 truncate">{language.menu}</span>
     {:else if $selectedCharID !== -1}
-        <button onclick={() => {
+        <button aria-label="Back to characters" onclick={() => {
             selectedCharID.set(-1)
         }}>
             <ArrowLeft />
         </button>
         <span class="font-bold text-lg w-2/3 truncate">{DBState.db.characters[$selectedCharID].name}</span>
         <div class="flex-1 flex justify-end">
-            <button onclick={() => {
+            <button aria-label="Open menu" onclick={() => {
                 MobileSideBar.set(1)
             }}>
                 <MenuIcon />
             </button>
         </div>
     {:else if $MobileGUIStack === 2 && $SettingsMenuIndex > -1}
-        <button onclick={() => {
+        <button aria-label="Back" onclick={() => {
             SettingsMenuIndex.set(-1)
         }}>
             <ArrowLeft />

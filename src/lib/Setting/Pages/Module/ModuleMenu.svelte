@@ -149,24 +149,24 @@
 </script>
 
 <div class="flex w-full rounded-md border border-darkborderc mb-4 risu-seg overflow-x-auto h-16 min-h-16 overflow-y-clip">
-    <button onclick={() => {
+    <button aria-label={language.basicInfo} onclick={() => {
         submenu = 0
     }} class="p-2 flex-1 border-r border-darkborderc" class:bg-darkbutton={submenu === 0}>
         <span>{language.basicInfo}</span>
     </button>
-    <button onclick={() => {
+    <button aria-label={language.loreBook} onclick={() => {
         currentModule.lorebook ??= []
         submenu = 1
     }} class="p2 flex-1 border-r border-darkborderc" class:bg-darkbutton={submenu === 1}>
         <span>{language.loreBook}</span>
     </button>
-    <button onclick={() => {
+    <button aria-label={language.regexScript} onclick={() => {
         currentModule.regex ??= []
         submenu = 2
     }} class="p-2 flex-1 border-r border-darkborderc" class:bg-darkbutton={submenu === 2}>
         <span>{language.regexScript}</span>
     </button>
-    <button onclick={() => {
+    <button aria-label={language.triggerScript} onclick={() => {
         currentModule.trigger ??= [{
             comment: "",
             type: "manual",
@@ -186,7 +186,7 @@
     }} class="p-2 flex-1 border-r border-darkborderc" class:bg-darkbutton={submenu === 3}>
         <span>{language.triggerScript}</span>
     </button>
-    <button onclick={() => {
+    <button aria-label={language.additionalAssets} onclick={() => {
         currentModule.assets ??= []
         submenu = 5
     }} class="p-2 flex-1" class:bg-darkbutton={submenu === 5}>
@@ -210,18 +210,18 @@
 {#if submenu === 1 && (Array.isArray(currentModule.lorebook))}
     <LoreBookList externalLoreBooks={currentModule.lorebook} />
     <div class="text-textcolor2 mt-2 flex">
-        <button onclick={() => {addLorebook()}} class="hover:text-textcolor cursor-pointer ml-1">
+        <button aria-label="Add" onclick={() => {addLorebook()}} class="hover:text-textcolor cursor-pointer ml-1">
             <PlusIcon />
         </button>
-        <button onclick={() => {exportLoreBook()}} class="hover:text-textcolor cursor-pointer ml-2">
+        <button aria-label="Export" onclick={() => {exportLoreBook()}} class="hover:text-textcolor cursor-pointer ml-2">
             <DownloadIcon />
         </button>
-        <button onclick={() => {
+        <button aria-label="New folder" onclick={() => {
             addLorebookFolder()
         }} class="hover:text-textcolor ml-2  cursor-pointer">
             <FolderPlusIcon />
         </button>
-        <button onclick={() => {importLoreBook()}} class="hover:text-textcolor cursor-pointer ml-2">
+        <button aria-label="Import" onclick={() => {importLoreBook()}} class="hover:text-textcolor cursor-pointer ml-2">
             <HardDriveUploadIcon />
         </button>
     </div>
@@ -231,13 +231,13 @@
     <TextAreaInput bind:value={currentModule.backgroundEmbedding} className="mt-2" placeholder={language.backgroundHTML} size="sm"/>
     <RegexList bind:value={currentModule.regex}/>
     <div class="text-textcolor2 mt-2 flex gap-2">
-        <button class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
+        <button aria-label="Add" class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
             addRegex()
         }}><PlusIcon /></button>
-        <button class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
+        <button aria-label="Export" class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
             exportRegex(currentModule.regex)
         }}><DownloadIcon /></button>
-        <button class="font-medium cursor-pointer hover:text-green-500" onclick={async () => {
+        <button aria-label="Import" class="font-medium cursor-pointer hover:text-green-500" onclick={async () => {
             currentModule.regex = await importRegex(currentModule.regex)
         }}><HardDriveUploadIcon /></button>
     </div>
@@ -250,7 +250,7 @@
             <tr>
                 <th class="font-medium">{language.value}</th>
                 <th class="font-medium cursor-pointer w-10">
-                    <button class="hover:text-green-500" onclick={async () => {
+                    <button aria-label="Add" class="hover:text-green-500" onclick={async () => {
                         const da = await selectMultipleFile(['png', 'webp', 'mp4', 'mp3', 'gif', 'jpeg', 'jpg', 'ttf', 'otf', 'css', 'webm', 'woff', 'woff2', 'svg', 'avif'])
                         currentModule.assets = currentModule.assets ?? []
                         if(!da){
@@ -291,7 +291,7 @@
                         </td>
                         
                         <th class="font-medium cursor-pointer w-10">
-                            <button class="hover:text-green-500" onclick={() => {
+                            <button aria-label="Delete" class="hover:text-green-500" onclick={() => {
                                 let additionalAssets = currentModule.assets
                                 additionalAssets.splice(i, 1)
                                 currentModule.assets = additionalAssets

@@ -39,7 +39,7 @@
             >
                 
                 {#if !$isLite}
-                    <button class="flex gap-2 items-center hover:text-textcolor"
+                    <button aria-label={language.chatBot} class="flex gap-2 items-center hover:text-textcolor"
                         class:text-textcolor={$SettingsMenuIndex === 1 || $SettingsMenuIndex === 13}
                         class:text-textcolor2={$SettingsMenuIndex !== 1 && $SettingsMenuIndex !== 13}
                         onclick={() => {
@@ -49,7 +49,7 @@
                         <BotIcon />
                         <span>{language.chatBot}</span>
                     </button>
-                    <button class="flex gap-2 items-center hover:text-textcolor"
+                    <button aria-label={language.persona} class="flex gap-2 items-center hover:text-textcolor"
                         class:text-textcolor={$SettingsMenuIndex === 12}
                         class:text-textcolor2={$SettingsMenuIndex !== 12}
                         onclick={() => {
@@ -58,7 +58,7 @@
                         <ContactIcon />
                         <span>{language.persona}</span>
                     </button>
-                    <button class="flex gap-2 items-center hover:text-textcolor"
+                    <button aria-label={language.otherBots} class="flex gap-2 items-center hover:text-textcolor"
                         class:text-textcolor={$SettingsMenuIndex === 2}
                         class:text-textcolor2={$SettingsMenuIndex !== 2}
                         onclick={() => {
@@ -67,7 +67,7 @@
                         <Sailboat />
                         <span>{language.otherBots}</span>
                     </button>
-                    <button class="flex gap-2 items-center hover:text-textcolor"
+                    <button aria-label={language.display} class="flex gap-2 items-center hover:text-textcolor"
                         class:text-textcolor={$SettingsMenuIndex === 3}
                         class:text-textcolor2={$SettingsMenuIndex !== 3}
                         onclick={() => {
@@ -77,7 +77,7 @@
                         <span>{language.display}</span>
                     </button>
                 {/if}
-                <button class="flex gap-2 items-center hover:text-textcolor"
+                <button aria-label={language.language} class="flex gap-2 items-center hover:text-textcolor"
                     class:text-textcolor={$SettingsMenuIndex === 10}
                     class:text-textcolor2={$SettingsMenuIndex !== 10}
                     onclick={() => {
@@ -87,7 +87,7 @@
                     <span>{language.language}</span>
                 </button>
                 {#if !$isLite}
-                    <button class="flex gap-2 items-center hover:text-textcolor"
+                    <button aria-label={language.accessibility} class="flex gap-2 items-center hover:text-textcolor"
                         class:text-textcolor={$SettingsMenuIndex === 11}
                         class:text-textcolor2={$SettingsMenuIndex !== 11}
                         onclick={() => {
@@ -96,7 +96,7 @@
                         <AccessibilityIcon />
                         <span>{language.accessibility}</span>
                     </button>
-                    <button class="flex gap-2 items-center hover:text-textcolor"
+                    <button aria-label={language.modules} class="flex gap-2 items-center hover:text-textcolor"
                         class:text-textcolor={$SettingsMenuIndex === 14}
                         class:text-textcolor2={$SettingsMenuIndex !== 14}
                         onclick={() => {
@@ -105,7 +105,7 @@
                         <PackageIcon />
                         <span>{language.modules}</span>
                     </button>
-                    <button class="flex gap-2 items-center hover:text-textcolor"
+                    <button aria-label={language.plugin} class="flex gap-2 items-center hover:text-textcolor"
                         class:text-textcolor={$SettingsMenuIndex === 4}
                         class:text-textcolor2={$SettingsMenuIndex !== 4}
                         onclick={() => {
@@ -124,7 +124,7 @@
                     <UserIcon />
                     <span>{language.account} & {language.files}</span>
                 </button>
-                <button class="flex gap-2 items-center hover:text-textcolor"
+                <button aria-label={language.hotkey} class="flex gap-2 items-center hover:text-textcolor"
                         class:text-textcolor={$SettingsMenuIndex === 15}
                         class:text-textcolor2={$SettingsMenuIndex !== 15}
                         onclick={() => {
@@ -134,7 +134,7 @@
                         <span>{language.hotkey}</span>
                     </button>
                 {#if !$isLite}
-                    <button class="flex gap-2 items-center hover:text-textcolor"
+                    <button aria-label={language.advancedSettings} class="flex gap-2 items-center hover:text-textcolor"
                         class:text-textcolor={$SettingsMenuIndex === 6}
                         class:text-textcolor2={$SettingsMenuIndex !== 6}
                         onclick={() => {
@@ -143,7 +143,7 @@
                         <ActivityIcon />
                         <span>{language.advancedSettings}</span>
                     </button>
-                    <button class="flex gap-2 items-center hover:text-textcolor"
+                    <button aria-label={language.supporterThanks} class="flex gap-2 items-center hover:text-textcolor"
                         class:text-textcolor={$SettingsMenuIndex === 77}
                         class:text-textcolor2={$SettingsMenuIndex !== 77}
                         onclick={() => {
@@ -163,7 +163,7 @@
                     {/each}
 
                     {#if DBState.db.enableRisuaiProTools}
-                        <button class="flex gap-2 items-center hover:text-textcolor"
+                        <button aria-label={language.easyPanel} class="flex gap-2 items-center hover:text-textcolor"
                             class:text-textcolor={$SettingsMenuIndex === 16}
                             class:text-textcolor2={$SettingsMenuIndex !== 16}
                             onclick={() => {
@@ -184,7 +184,7 @@
                     {/if}
                 {/if}
                 {#if window.innerWidth < 700 && !$MobileGUI}
-                    <button class="absolute top-2 right-2 hover:text-green-500 text-textcolor" onclick={() => {
+                    <button aria-label="Close settings" class="absolute top-2 right-2 hover:text-green-500 text-textcolor" onclick={() => {
                         settingsOpen.set(false)
                     }}> <CircleXIcon size={DBState.db.settingsCloseButtonSize} /> </button>
                 {/if}
@@ -235,7 +235,7 @@
             </div>
             {/key}
             {#if !$MobileGUI}
-                <button class="absolute top-2 right-2 hover:text-green-500 text-textcolor" onclick={() => {
+                <button aria-label="Close settings" class="absolute top-2 right-2 hover:text-green-500 text-textcolor" onclick={() => {
                     if(window.innerWidth >= 700){
                         settingsOpen.set(false)
                     }

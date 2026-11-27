@@ -242,7 +242,7 @@
 
 {#if submenu !== -1}
     <div class="flex w-full rounded-md border border-darkborderc mb-4 risu-seg">
-        <button onclick={() => {
+        <button aria-label={language.longTermMemory} onclick={() => {
             submenu = 0
         }} class="p-2 flex-1 border-r border-darkborderc" class:bg-darkbutton={submenu === 0}>
             <span>{language.longTermMemory}</span>
@@ -252,12 +252,12 @@
         }} class="p2 flex-1 border-r border-darkborderc" class:bg-darkbutton={submenu === 1}>
             <span>TTS</span>
         </button>
-        <button onclick={() => {
+        <button aria-label={language.emotionImage} onclick={() => {
             submenu = 2
         }} class="p-2 flex-1 border-r border-darkborderc" class:bg-darkbutton={submenu === 2}>
             <span>{language.emotionImage}</span>
         </button>
-        <button onclick={() => {
+        <button aria-label={language.imageGeneration} onclick={() => {
             submenu = 3
         }} class="p-2 flex-1" class:bg-darkbutton={submenu === 3}>
             <span>{language.imageGeneration}</span>
@@ -709,7 +709,7 @@
             <span class="text-textcolor">{language.comfyWorkflow} <Help key="comfyWorkflow" /></span>
             <TextAreaInput size="sm" fullwidth height="32" bind:value={DBState.db.comfyConfig.workflow}/>
             <div class="mt-2 mb-4 flex items-center">
-                <button class="text-textcolor2 hover:text-green-500 cursor-pointer" onclick={importComfyWorkflow}><HardDriveUploadIcon size={24}/></button>
+                <button aria-label="Import" class="text-textcolor2 hover:text-green-500 cursor-pointer" onclick={importComfyWorkflow}><HardDriveUploadIcon size={24}/></button>
             </div>
 
             <span class="text-textcolor">Timeout (sec)</span>
@@ -1082,7 +1082,7 @@
             </select>
 
             <div class="flex items-center mb-8">
-                <button class="mr-2 text-textcolor2 hover:text-green-500 cursor-pointer" onclick={() => {
+                <button aria-label="Add" class="mr-2 text-textcolor2 hover:text-green-500 cursor-pointer" onclick={() => {
                     const newPreset = createHypaV3Preset()
                     const presets = DBState.db.hypaV3Presets
 
@@ -1093,7 +1093,7 @@
                     <PlusIcon size={24}/>
                 </button>
 
-                <button class="mr-2 text-textcolor2 hover:text-green-500 cursor-pointer" onclick={async () => {
+                <button aria-label="Edit" class="mr-2 text-textcolor2 hover:text-green-500 cursor-pointer" onclick={async () => {
                     const presets = DBState.db.hypaV3Presets
 
                     if(presets.length === 0){
@@ -1113,7 +1113,7 @@
                     <PencilIcon size={24}/>
                 </button>
 
-                <button class="mr-2 text-textcolor2 hover:text-green-500 cursor-pointer" onclick={async (e) => {
+                <button aria-label="Delete" class="mr-2 text-textcolor2 hover:text-green-500 cursor-pointer" onclick={async (e) => {
                     const presets = DBState.db.hypaV3Presets
 
                     if(presets.length <= 1){
@@ -1136,7 +1136,7 @@
 
                 <div class="ml-2 mr-4 w-px h-full bg-darkborderc"></div>
 
-                <button class="mr-2 text-textcolor2 hover:text-green-500 cursor-pointer" onclick={async() => {
+                <button aria-label="Export" class="mr-2 text-textcolor2 hover:text-green-500 cursor-pointer" onclick={async() => {
                     try {
                         const presets = DBState.db.hypaV3Presets
                         
@@ -1162,7 +1162,7 @@
                     <DownloadIcon size={24}/>
                 </button>
 
-                <button class="mr-2 text-textcolor2 hover:text-green-500 cursor-pointer" onclick={async() => {
+                <button aria-label="Import" class="mr-2 text-textcolor2 hover:text-green-500 cursor-pointer" onclick={async() => {
                     try {
                         const bytesImport = (await selectSingleFile(['json'])).data
 

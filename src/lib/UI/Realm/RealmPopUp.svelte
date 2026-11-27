@@ -21,7 +21,7 @@
 
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
-<div class="top-0 left-0 z-50 fixed w-full h-full bg-black/50 flex justify-center items-center text-textcolor" role="button" tabindex="0" onclick={() => {
+<div class="top-0 left-0 z-50 fixed w-full h-full bg-black/50 flex justify-center items-center text-textcolor" role="button" aria-label="Close dialog" tabindex="0" onclick={() => {
     openedData = null
 }}>
     <div class="p-6 max-w-full bg-darkbg rounded-md flex flex-col gap-4 w-2xl overflow-y-auto max-h-full">
@@ -61,17 +61,17 @@
                 
                 <div class="border-l-selected border-l ml-1 mr-1"></div>
                 {#if openedData.hasEmotion}
-                    <button class="text-textcolor2 hover:text-green-500 transition-colors" onclick={((e) => {
+                    <button aria-label="Includes emotion images" class="text-textcolor2 hover:text-green-500 transition-colors" onclick={((e) => {
                         alertNormal("This character includes emotion images")
                     })}><SmileIcon /></button>
                 {/if}
                 {#if openedData.hasAsset}
-                    <button class="text-textcolor2 hover:text-green-500 transition-colors" onclick={((e) => {
+                    <button aria-label="Includes additional assets" class="text-textcolor2 hover:text-green-500 transition-colors" onclick={((e) => {
                         alertNormal("This character includes additional Assets")
                     })}><ImageIcon /></button>
                 {/if}
                 {#if openedData.hasLore}
-                    <button class="text-textcolor2 hover:text-green-500 transition-colors" onclick={((e) => {
+                    <button aria-label="Includes lorebook" class="text-textcolor2 hover:text-green-500 transition-colors" onclick={((e) => {
                         alertNormal("This character includes lorebook")
                     })}><BookIcon /></button>
                 {/if}
@@ -81,7 +81,7 @@
 
         <div class="flex flex-row-reverse gap-2">
             {#if openedData.creator && (DBState.db.account?.token?.split('-') ?? [])[1] !== openedData.creator}
-                <button class="text-textcolor2 hover:text-red-500" use:tooltip={language.blockRealmCreator} onclick={async (e) => {
+                <button aria-label="Block creator" class="text-textcolor2 hover:text-red-500" use:tooltip={language.blockRealmCreator} onclick={async (e) => {
                     e.stopPropagation()
                     const creatorId = openedData.creator
                     if(!creatorId){
@@ -103,7 +103,7 @@
                     <BanIcon />
                 </button>
             {/if}
-            <button class="text-textcolor2 hover:text-red-500" onclick={(async (e) => {
+            <button aria-label="Report character" class="text-textcolor2 hover:text-red-500" onclick={(async (e) => {
                 e.stopPropagation()
                 const conf = await alertConfirm('Report this character?')
                 if(conf){
@@ -121,7 +121,7 @@
                 <FlagIcon />
             </button>
             {#if (DBState.db.account?.token?.split('-') ?? [])[1] === openedData.creator}
-                <button class="text-textcolor2 hover:text-red-500" onclick={(async (e) => {
+                <button aria-label="Delete" class="text-textcolor2 hover:text-red-500" onclick={(async (e) => {
                     e.stopPropagation()
                     const conf = await alertConfirm('Do you want to remove this character from Realm?')
                     if(conf){
@@ -138,7 +138,7 @@
                     <TrashIcon />
                 </button>
             {/if}
-            <button class="text-textcolor2 hover:text-green-500" onclick={(async (e) => {
+            <button aria-label="Copy character link" class="text-textcolor2 hover:text-green-500" onclick={(async (e) => {
                 e.stopPropagation()
                 await navigator.clipboard.writeText(`https://realm.risuai.net/character/${openedData.id}`)
                 alertNormal(language.clipboardSuccess)

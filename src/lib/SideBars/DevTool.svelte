@@ -167,21 +167,21 @@
         {/each}
     </div>
     <div class="flex justify-end">
-        <button class="text-textcolor2 hover:text-textcolor" onclick={() => {
+        <button aria-label="Delete" class="text-textcolor2 hover:text-textcolor" onclick={() => {
             autopilot.pop()
             autopilot = autopilot
         }}>
             <TrashIcon />
         </button>
 
-        <button class="text-textcolor2 hover:text-textcolor" onclick={() => {
+        <button aria-label="Add" class="text-textcolor2 hover:text-textcolor" onclick={() => {
             autopilot.push('')
             autopilot = autopilot
         }}>
             <PlusIcon />
         </button>
 
-        <button class="text-textcolor2 hover:text-textcolor" onclick={async () => {
+        <button aria-label="Import" class="text-textcolor2 hover:text-textcolor" onclick={async () => {
             const selected = await selectSingleFile([
                 'txt', 'csv', 'json'
             ])

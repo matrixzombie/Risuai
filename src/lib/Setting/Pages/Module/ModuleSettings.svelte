@@ -60,7 +60,7 @@
                     <span class="text-lg">{rmodule.name}</span>
                     <div class="grow flex justify-end">
                         {#if charConversionMode}
-                            <button class="cursor-pointer text-violet-500 mr-2" onclick={async (e) => {
+                            <button aria-label="Toggle character conversion" class="cursor-pointer text-violet-500 mr-2" onclick={async (e) => {
                                 e.stopPropagation()
                                 const module = DBState.db.modules.find((v) => v.id === rmodule.id)
                                 const char = convertModuleToCharacter(module)
@@ -72,7 +72,7 @@
                                 
                             </button>
                         {:else}
-                            <button class={(DBState.db.enabledModules.includes(rmodule.id)) ?
+                            <button aria-label="Toggle global" class={(DBState.db.enabledModules.includes(rmodule.id)) ?
                                     "mr-2 cursor-pointer text-blue-500" :
                                     rmodule.namespace && 
                                     DBState.db.moduleIntergration?.split(',').map((s) => s.trim()).includes(rmodule.namespace) ?
@@ -92,7 +92,7 @@
                                 <Globe size={18}/>
                             </button>
                             {#if !rmodule.mcp}
-                                <button class="text-textcolor2 hover:text-green-500 mr-2 cursor-pointer" use:tooltip={language.download} onclick={async (e) => {
+                                <button aria-label="Share" class="text-textcolor2 hover:text-green-500 mr-2 cursor-pointer" use:tooltip={language.download} onclick={async (e) => {
                                     e.stopPropagation()
                                     const sel = parseInt(await alertSelect([`CharX (${language.recommended})`, `RisuM (Legacy)`]))
                                     if(sel === 0){
@@ -104,7 +104,7 @@
                                 }}>
                                     <Share2Icon size={18}/>
                                 </button>
-                                <button class="text-textcolor2 hover:text-green-500 mr-2 cursor-pointer" use:tooltip={language.edit} onclick={async (e) => {
+                                <button aria-label="Edit" class="text-textcolor2 hover:text-green-500 mr-2 cursor-pointer" use:tooltip={language.edit} onclick={async (e) => {
                                     e.stopPropagation()
                                     const index = DBState.db.modules.findIndex((v) => v.id === rmodule.id)
                                     tempModule = rmodule
@@ -114,14 +114,14 @@
                                     <SquarePen size={18}/>
                                 </button>
                             {:else}
-                                <button class="text-textcolor2 mr-2 cursor-not-allowed">
+                                <button aria-label="Share" class="text-textcolor2 mr-2 cursor-not-allowed">
                                     <Share2Icon size={18}/>
                                 </button>
-                                <button class="text-textcolor2 mr-2 cursor-not-allowed">
+                                <button aria-label="Edit" class="text-textcolor2 mr-2 cursor-not-allowed">
                                     <SquarePen size={18}/>
                                 </button>
                             {/if}
-                            <button class="text-textcolor2 hover:text-green-500 mr-2 cursor-pointer" use:tooltip={language.remove} onclick={async (e) => {
+                            <button aria-label="Delete" class="text-textcolor2 hover:text-green-500 mr-2 cursor-pointer" use:tooltip={language.remove} onclick={async (e) => {
                                 e.stopPropagation()
                                 const d = await alertConfirm(`${language.removeConfirm}` + rmodule.name)
                                 if(d){
@@ -148,7 +148,7 @@
     </div>
 
     <div class="flex mr-2 mt-4">
-        <button class="text-textcolor2 hover:text-blue-500 mr-2 cursor-pointer" onclick={async () => {
+        <button aria-label="New module" class="text-textcolor2 hover:text-blue-500 mr-2 cursor-pointer" onclick={async () => {
             tempModule = {
                 name: '',
                 description: '',
@@ -159,17 +159,17 @@
         }}>
             <PlusIcon />
         </button>
-        <button class="text-textcolor2 hover:text-blue-500 mr-2 cursor-pointer" onclick={async () => {
+        <button aria-label="Toggle character conversion" class="text-textcolor2 hover:text-blue-500 mr-2 cursor-pointer" onclick={async () => {
             charConversionMode = !charConversionMode
         }}>
             <UserIcon />
         </button>
-        <button class="text-textcolor2 hover:text-blue-500 mr-2 cursor-pointer" onclick={async () => {
+        <button aria-label="Import MCP module" class="text-textcolor2 hover:text-blue-500 mr-2 cursor-pointer" onclick={async () => {
             importMCPModule()
         }}>
             <Waypoints />
         </button>
-        <button class="text-textcolor2 hover:text-blue-500 mr-2 cursor-pointer" onclick={async () => {
+        <button aria-label="Import module" class="text-textcolor2 hover:text-blue-500 mr-2 cursor-pointer" onclick={async () => {
             importModule()
         }}>
             <HardDriveUpload  />

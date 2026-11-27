@@ -123,7 +123,7 @@
   <!-- Buttons Container -->
   <div class="flex items-center gap-2">
     <!-- Open Search Button -->
-    <button
+    <button aria-label="Search summaries"
       class="p-2 transition-colors text-zinc-400 hover:text-zinc-200"
       tabindex="-1"
       onclick={async () => await toggleSearch()}
@@ -132,7 +132,7 @@
     </button>
 
     <!-- Filter Important Summary Button -->
-    <button
+    <button aria-label="Toggle starred filter"
       class="p-2 transition-colors {filterState?.showImportantOnly
         ? 'text-yellow-400 hover:text-yellow-300'
         : 'text-zinc-400 hover:text-zinc-200'}"
@@ -144,7 +144,7 @@
 
     <!-- Bulk Edit Mode Button -->
     {#if bulkEditState}
-      <button
+      <button aria-label="Bulk edit summaries"
         class="p-2 transition-colors {bulkEditState.isEnabled
           ? 'text-blue-400 hover:text-blue-300'
           : 'text-zinc-400 hover:text-zinc-200'}"
@@ -157,7 +157,7 @@
 
     <!-- Category Manager Button -->
     {#if categoryManagerState}
-      <button
+      <button aria-label="Manage tags"
         class="p-2 text-zinc-400 hover:text-zinc-200 transition-colors"
         tabindex="-1"
         onclick={openCategoryManager}
@@ -167,7 +167,7 @@
     {/if}
 
     <!-- Open Global Settings Button -->
-    <button
+    <button aria-label="Summary settings"
       class="p-2 transition-colors text-zinc-400 hover:text-zinc-200"
       tabindex="-1"
       onclick={openGlobalSettings}
@@ -177,7 +177,7 @@
 
     <!-- Open Dropdown Button -->
     <div class="relative">
-      <button
+      <button aria-label="More options"
         class="p-2 transition-colors text-zinc-400 hover:text-zinc-200"
         tabindex="-1"
         onclick={openDropdown}
@@ -192,7 +192,7 @@
           <!-- Buttons Container -->
           <div class="flex items-center gap-2">
             <!-- Filter Selected Summary Button -->
-            <button
+            <button aria-label="Statistics"
               class="p-2 transition-colors {filterSelected
                 ? 'text-blue-400 hover:text-blue-300'
                 : 'text-zinc-400 hover:text-zinc-200'}"
@@ -203,7 +203,7 @@
             </button>
 
             <!-- Reset Data Button -->
-            <button
+            <button aria-label="Delete summaries"
               class="p-2 transition-colors text-zinc-400 hover:text-rose-300"
               tabindex="-1"
               onclick={async () => await resetData()}
@@ -216,7 +216,7 @@
     </div>
 
     <!-- Close Modal Button -->
-    <button
+    <button aria-label="Close"
       class="p-2 transition-colors text-zinc-400 hover:text-zinc-200"
       tabindex="-1"
       onclick={closeModal}

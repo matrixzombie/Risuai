@@ -42,7 +42,7 @@
 </select>
 
 <div class="flex items-center mb-4">
-    <button
+    <button aria-label="Add"
         class="mr-2 text-textcolor2 hover:text-green-500 cursor-pointer"
         onclick={() => {
             const newPreset = createTranslatorPreset();
@@ -56,7 +56,7 @@
         <PlusIcon size={24} />
     </button>
 
-    <button
+    <button aria-label="Edit"
         class="mr-2 text-textcolor2 hover:text-green-500 cursor-pointer"
         onclick={async () => {
             const presets = DBState.db.translatorPresets;
@@ -80,7 +80,7 @@
         <PencilIcon size={24} />
     </button>
 
-    <button
+    <button aria-label="Delete"
         class="mr-2 text-textcolor2 hover:text-green-500 cursor-pointer"
         onclick={async () => {
             const presets = DBState.db.translatorPresets;
@@ -107,7 +107,7 @@
 
     <div class="ml-2 mr-4 w-px h-full bg-darkborderc"></div>
 
-    <button
+    <button aria-label="Export"
         class="mr-2 text-textcolor2 hover:text-green-500 cursor-pointer"
         onclick={async () => {
             try {
@@ -132,7 +132,7 @@
         <DownloadIcon size={24} />
     </button>
 
-    <button
+    <button aria-label="Import"
         class="mr-2 text-textcolor2 hover:text-green-500 cursor-pointer"
         onclick={async () => {
             try {

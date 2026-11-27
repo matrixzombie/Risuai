@@ -777,7 +777,7 @@
                 </div>
 
                 <!-- Previous Button -->
-                <button
+                <button aria-label="Scroll up"
                   class="p-2 transition-colors text-zinc-400 hover:text-zinc-200"
                   tabindex="-1"
                   onclick={() => {
@@ -788,7 +788,7 @@
                 </button>
 
                 <!-- Next Button -->
-                <button
+                <button aria-label="Scroll down"
                   class="p-2 transition-colors text-zinc-400 hover:text-zinc-200"
                   tabindex="-1"
                   onclick={() => {

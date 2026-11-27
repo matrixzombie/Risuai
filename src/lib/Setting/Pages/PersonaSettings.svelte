@@ -70,7 +70,7 @@
 {#key sorted}
 <div class="p-4 rounded-md border-darkborderc border mb-2 flex-wrap flex gap-2 w-full max-w-full min-w-0" bind:this={ele}>
     {#each DBState.db.personas as persona, i}
-        <button data-risu-idx={i} onclick={() => {
+        <button data-risu-idx={i} aria-label={`Select persona ${persona.name}`} onclick={() => {
             changeUserPersona(i)
         }}>
             {#if persona.icon === ''}
@@ -85,7 +85,7 @@
         </button>
     {/each}
     <div class="flex justify-center items-center ml-2 mr-2">
-        <BaseRoundedButton
+        <BaseRoundedButton label="Add persona"
             onClick={async () => {
                 const sel = parseInt(await alertSelect([language.createfromScratch, language.importCharacter]))
                 if(sel === 0){
@@ -117,7 +117,7 @@
 
 <div class="flex w-full items-starts rounded-md border-darkborderc border p-4 max-w-full flex-wrap">
     <div class="flex flex-col mt-4 mr-4">
-        <button onclick={() => {selectUserImg()}}>
+        <button aria-label="Change persona icon" onclick={() => {selectUserImg()}}>
             {#if DBState.db.userIcon === ''}
                 <div class="rounded-md h-28 w-28 shadow-lg bg-textcolor2 cursor-pointer hover:text-green-500"></div>
             {:else}

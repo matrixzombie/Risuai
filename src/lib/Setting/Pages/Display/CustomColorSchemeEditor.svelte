@@ -50,13 +50,13 @@
         {/each}
 
         <div class="grow flex justify-end">
-            <button
+            <button aria-label="Export"
                 class="text-textcolor2 hover:text-green-500 mr-2 cursor-pointer"
                 onclick={() => exportColorScheme()}
             >
                 <DownloadIcon size={18} />
             </button>
-            <button
+            <button aria-label="Import"
                 class="text-textcolor2 hover:text-green-500 cursor-pointer"
                 onclick={() => importColorScheme()}
             >

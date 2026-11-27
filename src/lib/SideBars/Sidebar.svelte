@@ -404,7 +404,7 @@
   class:hidden={hidden}
   class:flex={!hidden}
 >
-<button
+<button aria-label={language.home}
   class="flex items-center justify-center py-2 flex-col gap-1 w-full mt-4"
   class:text-textcolor2={!(
     $selectedCharID < 0 &&
@@ -421,7 +421,7 @@
   <HomeIcon />
   <span class="text-xs">{language.home}</span>
 </button>
-<button
+<button aria-label={language.settings}
   class="flex items-center justify-center py-2 flex-col gap-1 w-full"
   class:text-textcolor2={!$settingsOpen}
   onclick={() => {
@@ -437,7 +437,7 @@
   <Settings />
   <span class="text-xs">{language.settings}</span>
 </button>
-<button
+<button aria-label={language.character}
   class="flex items-center justify-center py-2 flex-col gap-1 w-full"
   class:text-textcolor2={!(
     $selectedCharID >= 0
@@ -451,7 +451,7 @@
   <User2Icon />
   <span class="text-xs">{language.character}</span>
 </button>
-<button
+<button aria-label={language.playground.playground}
   class="flex items-center justify-center py-2 flex-col gap-1 w-full"
   class:text-textcolor2={!(
     $selectedCharID < 0 &&
@@ -479,14 +479,14 @@
   {#if !DBState.db.hamburgerButtonBottom}
   <button
     class="flex h-8 min-h-8 w-14 min-w-14 cursor-pointer text-white mt-2 items-center justify-center rounded-md bg-textcolor2 transition-colors hover:bg-blue-500 risu-sidebar-menu"
-    onclick={() => {
+    aria-label="Menu" aria-expanded={menuMode === 1} onclick={() => {
       menuMode = 1 - menuMode;
     }}><ListIcon />
   </button>
   <div class="mt-2 border-b border-b-selected w-full relative text-white ">
     {#if menuMode === 1}
       <div class="absolute w-20 min-w-20 flex border-b-selected border-b bg-bgcolor flex-col items-center pt-2 rounded-b-md z-20 pb-2 risu-sidebar-popout">
-        <BarIcon
+        <BarIcon label={language.settings}
         onClick={() => {
           if ($settingsOpen) {
             reseter();
@@ -498,7 +498,7 @@
         }}><Settings /></BarIcon
       >
       <div class="mt-2"></div>
-      <BarIcon
+      <BarIcon label={language.home}
         onClick={() => {
           reseter();
           selectedCharID.set(-1)
@@ -506,7 +506,7 @@
           OpenRealmStore.set(false)
         }}><HomeIcon /></BarIcon>
       <div class="mt-2"></div>
-      <BarIcon
+      <BarIcon label={language.playground.playground}
         onClick={() => {
           reseter()
           if($selectedCharID === -1 && $PlaygroundStore !== 0){
@@ -519,7 +519,7 @@
       ><ShellIcon /></BarIcon>
       {#each additionalHamburgerMenu as menu}
         <div class="mt-2"></div>
-        <BarIcon
+        <BarIcon label="Plugin menu"
           onClick={() => {
             reseter();
             menu.callback();
@@ -529,7 +529,7 @@
         >
       {/each}
       <div class="mt-2"></div>
-      <BarIcon
+      <BarIcon label="Character grid"
         onClick={() => {
           reseter();
           openGrid();
@@ -575,7 +575,7 @@
         />
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <div
-            role="button" tabindex="0"
+            role="button" tabindex="0" aria-label={char.type === 'folder' ? `Toggle folder ${char.name}` : `Select character ${char.name}`}
             onclick={() => {
               if(char.type === "normal"){
                 changeChar(char.index, {reseter});
@@ -738,7 +738,7 @@
               />
               <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
               <div
-                  role="button" tabindex="0"
+                  role="button" tabindex="0" aria-label={`Select character ${char2.name}`}
                   onclick={() => {
                     if(char2.type === "normal"){
                       changeChar(char2.index, {reseter});
@@ -809,7 +809,7 @@
       }} ondragenter={preventAll}></div>
     {/each}
     <div class="flex flex-col items-center gap-2 px-2 risu-sidebar-add" class:risu-round-icons={IconRounded}>
-      <BaseRoundedButton
+      <BaseRoundedButton label="Add character"
         onClick={async () => {
           addCharacter({reseter}) 
         }}
@@ -830,7 +830,7 @@
   <div class="border-t border-t-selected w-full relative text-white ">
     {#if menuMode === 1}
       <div class="absolute bottom-full w-20 min-w-20 flex border-t-selected border-t bg-bgcolor flex-col items-center pt-2 rounded-t-md z-20 pb-2 risu-sidebar-popout">
-        <BarIcon
+        <BarIcon label={language.settings}
         onClick={() => {
           if ($settingsOpen) {
             reseter();
@@ -842,7 +842,7 @@
         }}><Settings /></BarIcon
       >
       <div class="mt-2"></div>
-      <BarIcon
+      <BarIcon label={language.home}
         onClick={() => {
           reseter();
           selectedCharID.set(-1)
@@ -850,7 +850,7 @@
           OpenRealmStore.set(false)
         }}><HomeIcon /></BarIcon>
       <div class="mt-2"></div>
-      <BarIcon
+      <BarIcon label={language.playground.playground}
         onClick={() => {
           reseter()
           if($selectedCharID === -1 && $PlaygroundStore !== 0){
@@ -863,7 +863,7 @@
       ><ShellIcon /></BarIcon>
       {#each additionalHamburgerMenu as menu}
         <div class="mt-2"></div>
-        <BarIcon
+        <BarIcon label="Plugin menu"
           onClick={() => {
             reseter();
             menu.callback();
@@ -873,7 +873,7 @@
         >
       {/each}
       <div class="mt-2"></div>
-      <BarIcon
+      <BarIcon label="Character grid"
         onClick={() => {
           reseter();
           openGrid();
@@ -884,7 +884,7 @@
   </div>
   <button
     class="flex h-8 min-h-8 w-14 min-w-14 cursor-pointer text-white mb-2 mt-2 items-center justify-center rounded-md bg-textcolor2 transition-colors hover:bg-blue-500 risu-sidebar-menu"
-    onclick={() => {
+    aria-label="Menu" aria-expanded={menuMode === 1} onclick={() => {
       menuMode = 1 - menuMode;
     }}><ListIcon />
   </button>
@@ -916,6 +916,7 @@
   }}
 >
   <button
+    aria-label="Close sidebar"
     class="flex w-full justify-end text-textcolor"
     onclick={async () => {
       if($sideBarClosing){
@@ -963,7 +964,7 @@
         {#if DBState.db.enableDevTools}
           <button onclick={() => {
             devTool = true
-          }} class="border-l border-l-selected rounded-br-md px-1" class:text-textcolor2={!devTool}>
+          }} aria-label="Developer tools" class="border-l border-l-selected rounded-br-md px-1" class:text-textcolor2={!devTool}>
             <WrenchIcon size={18} />
           </button>
         {/if}
@@ -982,7 +983,7 @@
 </div>
 
 {#if $DynamicGUI}
-    <div role="button" tabindex="0" class="grow h-full min-w-12" class:hidden={hidden} onclick={() => {
+    <div role="button" tabindex="0" aria-label="Close sidebar" class="grow h-full min-w-12" class:hidden={hidden} onclick={() => {
       if($sideBarClosing){
         return
       }

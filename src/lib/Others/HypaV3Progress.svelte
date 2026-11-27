@@ -34,6 +34,7 @@
   </div>
 {:else}
   <button
+    aria-label="Show memory progress"
     class="fixed top-4 right-4 z-40 bg-darkbg p-2 rounded-full shadow-lg transition-all duration-300 flex items-center justify-center"
     type="button"
     style="opacity: 0.8;"

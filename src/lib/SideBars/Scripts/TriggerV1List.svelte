@@ -92,7 +92,7 @@
       />
     {/each}
   </div>
-  <button
+  <button aria-label="Add"
     class="font-medium cursor-pointer hover:text-textcolor mb-2 text-textcolor2 risu-trigger-v1-add"
     onclick={() => {
       value.push({

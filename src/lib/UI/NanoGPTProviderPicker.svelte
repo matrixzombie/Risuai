@@ -48,7 +48,7 @@
                 {@const autoCmp = data.autoComparison}
                 {@const autoInBadge = autoCmp ? discountBadge(autoCmp.platformVsOfficial.inputDiscountPct, autoCmp.platformVsOfficial.inputDirection) : null}
                 {@const autoOutBadge = autoCmp ? discountBadge(autoCmp.platformVsOfficial.outputDiscountPct, autoCmp.platformVsOfficial.outputDirection) : null}
-                <button
+                <button aria-label={language.nanoGPTProviderAuto}
                     onclick={() => { value = '' }}
                     class="flex cursor-pointer flex-col rounded-md border p-2.5 text-left transition-colors {value === '' ? 'border-selected bg-selected' : 'border-darkborderc hover:bg-selected'}"
                 >

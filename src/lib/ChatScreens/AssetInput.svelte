@@ -32,7 +32,7 @@
     });
 </script>
 {#if currentCharacter.type ==='character'}
-    <button class="hover:text-green-500 bg-textcolor2 flex justify-center items-center w-16 h-16 m-1 rounded-md" onclick={async () => {
+    <button aria-label="Add" class="hover:text-green-500 bg-textcolor2 flex justify-center items-center w-16 h-16 m-1 rounded-md" onclick={async () => {
         if(currentCharacter.type === 'character'){
             const da = await selectMultipleFile(['png', 'webp', 'mp4', 'mp3', 'gif'])
             currentCharacter.additionalAssets = currentCharacter.additionalAssets ?? []
@@ -53,7 +53,7 @@
     </button>
     {#if currentCharacter.additionalAssets}
         {#each currentCharacter.additionalAssets as additionalAsset, i}
-                <button onclick={()=>{
+                <button aria-label={`Select asset ${additionalAsset[0]}`} onclick={()=>{
                     onSelect(additionalAsset)
                 }}>
                     {#if assetFilePath[i]}

@@ -1,6 +1,6 @@
 <!-- svelte-ignore a11y_click_events_have_key_events -->
-<div  class="fixed top-0 left-0 h-full w-full bg-black/50 flex flex-col z-50 items-center justify-center" role="button" tabindex="0" onclick={close}>
-    <div class="bg-darkbg rounded-md p-4 max-w-full flex flex-col w-2xl max-h-full overflow-y-auto" role="button" tabindex="0" onclick={(e)=>{
+<div  class="fixed top-0 left-0 h-full w-full bg-black/50 flex flex-col z-50 items-center justify-center" role="button" aria-label="Close dialog" tabindex="0" onclick={close}>
+    <div class="bg-darkbg rounded-md p-4 max-w-full flex flex-col w-2xl max-h-full overflow-y-auto" onclick={(e)=>{
         e.stopPropagation()
         onclick?.(e)
     }}>
@@ -17,7 +17,7 @@
             <span>
                 Share {char.name} to {language.hub}
             </span>
-            <button class="float-right text-textcolor2 hover:text-green-500" onclick={close}>
+            <button aria-label="Close" class="float-right text-textcolor2 hover:text-green-500" onclick={close}>
                 <XIcon />
             </button>
         </h1>

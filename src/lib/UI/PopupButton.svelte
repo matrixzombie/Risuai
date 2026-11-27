@@ -12,7 +12,7 @@
     let buttonId = Math.random()
 </script>
 
-<button onclick={async (e:MouseEvent) => {
+<button aria-label="More options" onclick={async (e:MouseEvent) => {
     await sleep(0)
     if(popupStore.openId === buttonId){
         popupStore.children = null

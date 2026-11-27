@@ -77,7 +77,7 @@
                 changeChar(char.i)
                 endGrid()
             }}>
-                <BarIcon additionalStyle={getCharImage(char.image, 'css')}></BarIcon>
+                <BarIcon label={`Select character ${char.name}`} additionalStyle={getCharImage(char.image, 'css')}></BarIcon>
                 <div class="flex flex-1 w-full flex-col justify-start items-start text-start">
                     <span>{char.name}</span>
                     <div class="text-sm text-textcolor2 flex items-center w-full flex-wrap">
@@ -92,7 +92,7 @@
     {/each}
 </div>
 
-<button class="p-4 rounded-full absolute bottom-2 right-2 bg-borderc" onclick={() => {
+<button aria-label="Add character" class="p-4 rounded-full absolute bottom-2 right-2 bg-borderc" onclick={() => {
     addCharacter()
 }}>
     <PlusIcon size={24} />

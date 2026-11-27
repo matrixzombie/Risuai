@@ -139,22 +139,22 @@
 
 {#if submenu !== -1}
     <div class="flex w-full rounded-md border border-darkborderc mb-4 risu-seg">
-        <button onclick={() => {
+        <button aria-label={language.model} onclick={() => {
             submenu = 0
         }} class="p-2 flex-1 border-r border-darkborderc" class:bg-darkbutton={submenu === 0}>
             <span>{language.model}</span>
         </button>
-        <button onclick={() => {
+        <button aria-label={language.parameters} onclick={() => {
             submenu = 1
         }} class="p2 flex-1 border-r border-darkborderc" class:bg-darkbutton={submenu === 1}>
             <span>{language.parameters}</span>
         </button>
-        <button onclick={() => {
+        <button aria-label={language.prompt} onclick={() => {
             submenu = 2
         }} class="p-2 flex-1 border-r border-darkborderc" class:bg-darkbutton={submenu === 2}>
             <span>{language.prompt}</span>
         </button>
-        <button onclick={() => {
+        <button aria-label={language.others} onclick={() => {
             submenu = 3
         }} class="p-2 flex-1" class:bg-darkbutton={submenu === 3}>
             <span>{language.others}</span>
@@ -534,7 +534,7 @@
         {#if DBState.db.localStopStrings}
             <div class="flex flex-col p-2 rounded-sm border border-selected mt-2 gap-1">
                 <div class="p-2">
-                    <button class="font-medium flex justify-center items-center h-full cursor-pointer hover:text-green-500 w-full" onclick={() => {
+                    <button aria-label="Add" class="font-medium flex justify-center items-center h-full cursor-pointer hover:text-green-500 w-full" onclick={() => {
                         let localStopStrings = DBState.db.localStopStrings
                         localStopStrings.push('')
                         DBState.db.localStopStrings = localStopStrings
@@ -546,7 +546,7 @@
                             <TextInput marginBottom bind:value={DBState.db.localStopStrings[i]} fullwidth fullh/>
                         </div>
                         <div>
-                            <button class="font-medium flex justify-center items-center h-full cursor-pointer hover:text-green-500 w-full" onclick={() => {
+                            <button aria-label="Delete" class="font-medium flex justify-center items-center h-full cursor-pointer hover:text-green-500 w-full" onclick={() => {
                                 let localStopStrings = DBState.db.localStopStrings
                                 localStopStrings.splice(i, 1)
                                 DBState.db.localStopStrings = localStopStrings
@@ -634,7 +634,7 @@
                 <th class="font-medium">Bias</th>
                 <th class="font-medium">{language.value}</th>
                 <th>
-                    <button class="font-medium cursor-pointer hover:text-green-500 w-full flex justify-center items-center" onclick={() => {
+                    <button aria-label="Add" class="font-medium cursor-pointer hover:text-green-500 w-full flex justify-center items-center" onclick={() => {
                         let bia = DBState.db.bias
                         bia.push(['', 0])
                         DBState.db.bias = bia
@@ -655,7 +655,7 @@
                         <NumberInput bind:value={DBState.db.bias[i][1]} max={100} min={-101} size="lg" fullwidth/>
                     </td>
                     <td>
-                        <button class="font-medium flex justify-center items-center h-full cursor-pointer hover:text-green-500 w-full" onclick={() => {
+                        <button aria-label="Delete" class="font-medium flex justify-center items-center h-full cursor-pointer hover:text-green-500 w-full" onclick={() => {
                             let bia = DBState.db.bias
                             bia.splice(i, 1)
                             DBState.db.bias = bia
@@ -666,11 +666,11 @@
             </tbody>
         </table>
         <div class="text-textcolor2 mt-2 flex items-center gap-2">
-            <button class="font-medium cursor-pointer hover:text-textcolor gap-2" onclick={() => {
+            <button aria-label="Export" class="font-medium cursor-pointer hover:text-textcolor gap-2" onclick={() => {
                 const data = JSON.stringify(DBState.db.bias, null, 2)
                 downloadFile('bias.json', data)
             }}><DownloadIcon /></button>
-            <button class="font-medium cursor-pointer hover:text-textcolor" onclick={async () => {
+            <button aria-label="Import" class="font-medium cursor-pointer hover:text-textcolor" onclick={async () => {
                 const sel = await selectSingleFile(['json'])
                 const utf8 = new TextDecoder().decode(sel.data)
                 if(Array.isArray(JSON.parse(utf8))){
@@ -687,7 +687,7 @@
                 <th class="font-medium">{language.key}</th>
                 <th class="font-medium">{language.value}</th>
                 <th>
-                    <button class="font-medium cursor-pointer hover:text-green-500 w-full flex justify-center items-center" onclick={() => {
+                    <button aria-label="Add" class="font-medium cursor-pointer hover:text-green-500 w-full flex justify-center items-center" onclick={() => {
                         DBState.db.additionalParams.push(['', ''])
                     }}><PlusIcon /></button>
                 </th>
@@ -706,7 +706,7 @@
                         <TextInput bind:value={DBState.db.additionalParams[i][1]} size="lg" fullwidth/>
                     </td>
                     <td>
-                        <button class="font-medium flex justify-center items-center h-full cursor-pointer hover:text-green-500 w-full" onclick={() => {
+                        <button aria-label="Delete" class="font-medium flex justify-center items-center h-full cursor-pointer hover:text-green-500 w-full" onclick={() => {
                             let additionalParams = DBState.db.additionalParams
                             additionalParams.splice(i, 1)
                             DBState.db.additionalParams = additionalParams
@@ -810,7 +810,7 @@
                 {/if}
             </div>
         </div>
-        <button class="mt-2 text-textcolor2 hover:text-textcolor focus-within:text-textcolor" onclick={async () => {
+        <button aria-label="Upload preset image" class="mt-2 text-textcolor2 hover:text-textcolor focus-within:text-textcolor" onclick={async () => {
             const sel = await selectSingleFile(['png', 'jpg', 'jpeg', 'webp'])
             const canvas = document.createElement('canvas')
             const ctx = canvas.getContext('2d')

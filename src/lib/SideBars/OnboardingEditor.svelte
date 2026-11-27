@@ -76,13 +76,13 @@
                     <div class="flex items-center gap-2">
                         <span class="text-xs font-medium uppercase tracking-wider text-textcolor2">{language.onboardingQuestion} {i + 1}</span>
                         <div class="flex-1"></div>
-                        <button class="text-textcolor2 hover:text-textcolor transition-colors disabled:opacity-30" disabled={i === 0} onclick={() => moveQuestion(i, -1)}>
+                        <button aria-label="Move up" class="text-textcolor2 hover:text-textcolor transition-colors disabled:opacity-30" disabled={i === 0} onclick={() => moveQuestion(i, -1)}>
                             <ArrowUp size={16} />
                         </button>
-                        <button class="text-textcolor2 hover:text-textcolor transition-colors disabled:opacity-30" disabled={i === char.onboarding.questions.length - 1} onclick={() => moveQuestion(i, 1)}>
+                        <button aria-label="Move down" class="text-textcolor2 hover:text-textcolor transition-colors disabled:opacity-30" disabled={i === char.onboarding.questions.length - 1} onclick={() => moveQuestion(i, 1)}>
                             <ArrowDown size={16} />
                         </button>
-                        <button class="text-textcolor2 hover:text-draculared transition-colors" onclick={() => { char.onboarding.questions.splice(i, 1) }}>
+                        <button aria-label="Delete" class="text-textcolor2 hover:text-draculared transition-colors" onclick={() => { char.onboarding.questions.splice(i, 1) }}>
                             <TrashIcon size={16} />
                         </button>
                     </div>
@@ -116,7 +116,7 @@
                                 <div class="flex items-center gap-2">
                                     <TextInput size="sm" className="flex-1 min-w-0" bind:value={option.label} placeholder={language.onboardingOptionLabel} />
                                     <TextInput size="sm" className="flex-1 min-w-0" bind:value={option.value} placeholder={option.label || language.onboardingOptionValue} />
-                                    <button class="shrink-0 text-textcolor2 hover:text-draculared transition-colors" onclick={() => { question.options.splice(j, 1) }}>
+                                    <button aria-label="Close" class="shrink-0 text-textcolor2 hover:text-draculared transition-colors" onclick={() => { question.options.splice(j, 1) }}>
                                         <XIcon size={16} />
                                     </button>
                                 </div>

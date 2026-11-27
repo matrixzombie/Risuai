@@ -57,7 +57,7 @@
     <div class="h-full p-6 bg-darkbg max-w-full w-2xl flex flex-col overflow-y-auto">
         <div class="mx-4 mb-6 flex flex-col">
             <div class="flex items-center gap-3 mb-2">
-                <button 
+                <button aria-label="Back" 
                     class="flex items-center justify-center p-2 rounded-lg hover:bg-selected transition-colors shrink-0"
                     onclick={() => endGrid()}
                     title="Back"
@@ -93,9 +93,9 @@
                     {#each formatChars(search, DBState.db) as char}
                         <div class="flex items-center text-textcolor">
                             {#if char.image}
-                                <BarIcon onClick={() => {changeChar(char.index)}} additionalStyle={getCharImage(char.image, 'css')}></BarIcon>
+                                <BarIcon label={`Select character ${char.name || 'Unnamed'}`} onClick={() => {changeChar(char.index)}} additionalStyle={getCharImage(char.image, 'css')}></BarIcon>
                             {:else}
-                                <BarIcon onClick={() => {changeChar(char.index)}} additionalStyle={char.index === $selectedCharID ? 'background:var(--risu-theme-selected)' : ''}>
+                                <BarIcon label={`Select character ${char.name || 'Unnamed'}`} onClick={() => {changeChar(char.index)}} additionalStyle={char.index === $selectedCharID ? 'background:var(--risu-theme-selected)' : ''}>
                                     {#if char.type === 'group'}
                                         <Users />
                                     {:else}
@@ -110,17 +110,17 @@
         {:else if selected === 1}
             {#each formatChars(search, DBState.db) as char}
                 <div class="flex p-2 border border-darkborderc rounded-md mb-2">
-                    <BarIcon onClick={() => {changeChar(char.index)}} additionalStyle={getCharImage(char.image, 'css')}></BarIcon>
+                    <BarIcon label={`Select character ${char.name || 'Unnamed'}`} onClick={() => {changeChar(char.index)}} additionalStyle={getCharImage(char.image, 'css')}></BarIcon>
                     <div class="flex-1 flex flex-col ml-2">
                         <h4 class="text-textcolor font-bold text-lg mb-1">{char.name || "Unnamed"}</h4>
                         <span class="text-textcolor2">{parseMultilangString(char.desc)['en'] || parseMultilangString(char.desc)['xx'] || 'No description'}</span>
                         <div class="flex gap-2 justify-end">
-                            <button class="hover:text-textcolor text-textcolor2" onclick={() => {
+                            <button aria-label="Select character" class="hover:text-textcolor text-textcolor2" onclick={() => {
                                 changeChar(char.index)
                             }}>
                                 <SquareMousePointer />
                             </button>
-                            <button class="hover:text-textcolor text-textcolor2" onclick={() => {
+                            <button aria-label="Delete" class="hover:text-textcolor text-textcolor2" onclick={() => {
                                 removeChar(char.chaId, char.name)
                             }}>
                                 <TrashIcon />
@@ -133,12 +133,12 @@
             <span class="text-textcolor2 text-sm mb-2">{language.trashDesc}</span>
             {#each formatChars(search, DBState.db, true) as char}
                 <div class="flex p-2 border border-darkborderc rounded-md mb-2">
-                    <BarIcon onClick={() => {changeChar(char.index)}} additionalStyle={getCharImage(char.image, 'css')}></BarIcon>
+                    <BarIcon label={`Select character ${char.name || 'Unnamed'}`} onClick={() => {changeChar(char.index)}} additionalStyle={getCharImage(char.image, 'css')}></BarIcon>
                     <div class="flex-1 flex flex-col ml-2">
                         <h4 class="text-textcolor font-bold text-lg mb-1">{char.name || "Unnamed"}</h4>
                         <span class="text-textcolor2">{parseMultilangString(char.desc)['en'] || parseMultilangString(char.desc)['xx'] || 'No description'}</span>
                         <div class="flex gap-2 justify-end">
-                            <button class="hover:text-textcolor text-textcolor2" onclick={() => {
+                            <button aria-label="Restore character" class="hover:text-textcolor text-textcolor2" onclick={() => {
                                 const restoreIdx = findCharacterIndexbyId(char.chaId)
                                 if (restoreIdx !== -1) {
                                     DBState.db.characters[restoreIdx].trashTime = undefined
@@ -147,7 +147,7 @@
                             }}>
                                 <Undo2Icon />
                             </button>
-                            <button class="hover:text-textcolor text-textcolor2" onclick={() => {
+                            <button aria-label="Delete" class="hover:text-textcolor text-textcolor2" onclick={() => {
                                 removeChar(char.chaId, char.name, 'permanent')
                             }}>
                                 <TrashIcon />

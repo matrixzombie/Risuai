@@ -37,6 +37,7 @@
             class:border-darkborderc={DBState.db.colorSchemeName !== scheme}
             class:bg-darkbutton={DBState.db.colorSchemeName === scheme}
             aria-pressed={DBState.db.colorSchemeName === scheme}
+            aria-label={formatSchemeName(scheme)}
             title={formatSchemeName(scheme)}
             onclick={() => changeColorScheme(scheme)}
         >

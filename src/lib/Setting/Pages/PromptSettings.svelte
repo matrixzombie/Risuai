@@ -128,19 +128,19 @@
 </script>
 {#if mode === 'independent'}
     <h2 class="mb-2 text-2xl font-bold mt-2 items-center flex">
-        <button class="mr-2 text-textcolor2 hover:text-textcolor" onclick={onGoBack}>
+        <button aria-label="Back" class="mr-2 text-textcolor2 hover:text-textcolor" onclick={onGoBack}>
             <ArrowLeft />
         </button>
         {language.promptTemplate}
     </h2>
 
     <div class="flex w-full rounded-md border border-selected">
-        <button onclick={() => {
+        <button aria-label={language.template} onclick={() => {
             subMenu = 0
         }} class="p-2 flex-1" class:bg-selected={subMenu === 0}>
             <span>{language.template}</span>
         </button>
-        <button onclick={() => {
+        <button aria-label={language.settings} onclick={() => {
             subMenu = 1
         }} class="p-2 flex-1" class:bg-selected={subMenu === 1}>
             <span>{language.settings}</span>
@@ -242,7 +242,7 @@
         {/key}
     </div>
 
-    <button class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
+    <button aria-label="Add" class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
         let value = DBState.db.promptTemplate ?? []
         value.push({
             type: "plain",
@@ -317,12 +317,12 @@
             <ModelList bind:value={DBState.db.fallbackModels[arg][i]} blankable />
         {/each}
         <div class="flex gap-2">
-            <button class="bg-selected text-textcolor p-2 rounded-md" onclick={() => {
+            <button aria-label="Add" class="bg-selected text-textcolor p-2 rounded-md" onclick={() => {
                 let value = DBState.db.fallbackModels[arg] ?? []
                 value.push('')
                 DBState.db.fallbackModels[arg] = value
             }}><PlusIcon /></button>
-            <button class="bg-red-500 text-white p-2 rounded-md" onclick={() => {
+            <button aria-label="Delete" class="bg-red-500 text-white p-2 rounded-md" onclick={() => {
                 let value = DBState.db.fallbackModels[arg] ?? []
                 value.pop()
                 DBState.db.fallbackModels[arg] = value

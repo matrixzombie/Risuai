@@ -2604,7 +2604,7 @@
                         </div>
                     </div>
                     <div class="flex gap-2 risu-icon-row">
-                        <button class="p-2 border-t-darkborderc text-start text-textcolor2 hover:text-textcolor focus:bg-bgcolor" onclick={() => {
+                        <button aria-label="Add" class="p-2 border-t-darkborderc text-start text-textcolor2 hover:text-textcolor focus:bg-bgcolor" onclick={() => {
                             value.push({
                                 comment: "",
                                 type: "manual",
@@ -2615,7 +2615,7 @@
                         }}>
                             <PlusIcon />
                         </button>
-                        <button class="p-2 border-t-darkborderc text-start text-textcolor2 hover:text-textcolor focus:bg-bgcolor" onclick={() => {
+                        <button aria-label="Export" class="p-2 border-t-darkborderc text-start text-textcolor2 hover:text-textcolor focus:bg-bgcolor" onclick={() => {
                             const triggersToExport = value.slice(1);
                             const jsonData = JSON.stringify(triggersToExport, null, 2);
                             
@@ -2633,7 +2633,7 @@
                         }}>
                             <DownloadIcon />
                         </button>
-                        <button class="p-2 border-t-darkborderc text-start text-textcolor2 hover:text-textcolor focus:bg-bgcolor" onclick={() => {
+                        <button aria-label="Import" class="p-2 border-t-darkborderc text-start text-textcolor2 hover:text-textcolor focus:bg-bgcolor" onclick={() => {
                             importTriggers()
                         }}>
                             <UploadIcon />
@@ -2898,7 +2898,7 @@
                 <div class="flex-1 bg-darkbg flex flex-col md:flex-row overflow-y-auto md:overflow-y-visible risu-trigger-picker">
                     <div class="w-full md:w-48 border-b md:border-b-0 md:border-r border-darkborderc flex flex-col">
                         <div class="p-4 border-b border-darkborderc flex items-center min-h-16">
-                            <button class="border-t-darkborderc text-start text-textcolor2 hover:text-textcolor risu-trigger-back" onclick={() => {
+                            <button aria-label="Back" class="border-t-darkborderc text-start text-textcolor2 hover:text-textcolor risu-trigger-back" onclick={() => {
                                 if(selectedIndex > 0) {
                                     selectedTriggerIndex = selectedIndex;
                                     selectedEffectIndexSaved = selectedEffectIndex;
@@ -2979,7 +2979,7 @@
             {:else if menuMode === 2 || menuMode === 3}
                 <div class="flex-1 flex-col flex overflow-y-auto risu-trigger-form">
                     <div class="flex items-center gap-2 mb-4">
-                        <button class="p-2 border-t-darkborderc text-start text-textcolor2 hover:text-textcolor risu-trigger-back" onclick={() => {
+                        <button aria-label="Back" class="p-2 border-t-darkborderc text-start text-textcolor2 hover:text-textcolor risu-trigger-back" onclick={() => {
                             if(menuMode === 3 && selectedIndex > 0) {
                                 selectedTriggerIndex = selectedIndex;
                                 selectedEffectIndexSaved = selectedEffectIndex;

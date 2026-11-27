@@ -188,7 +188,7 @@
                         <span>{folder.name}</span>
                     {/if}
                     <div class="grow flex justify-end">
-                        <div role="button" tabindex="0" onkeydown={(e) => {
+                        <div role="button" aria-label="Folder options" tabindex="0" onkeydown={(e) => {
                             if(e.key === 'Enter'){
                                 e.currentTarget.click()
                             }
@@ -205,7 +205,7 @@
                         }}>
                             <MenuIcon size={18}/>
                         </div>
-                        <div role="button" tabindex="0" onkeydown={(e) => {
+                        <div role="button" aria-label="Rename" tabindex="0" onkeydown={(e) => {
                             if(e.key === 'Enter'){
                                 e.currentTarget.click()
                             }
@@ -214,7 +214,7 @@
                         }}>
                             <PencilIcon size={18}/>
                         </div>
-                        <div role="button" tabindex="0" onkeydown={(e) => {
+                        <div role="button" aria-label="Delete" tabindex="0" onkeydown={(e) => {
                             if(e.key === 'Enter'){
                                 e.currentTarget.click()
                             }
@@ -256,7 +256,7 @@
                             <span>{chat.name}</span>
                         {/if}
                         <div class="grow flex justify-end">
-                            <div role="button" tabindex="0" onkeydown={(e) => {
+                            <div role="button" aria-label="Folder options" tabindex="0" onkeydown={(e) => {
                                 if(e.key === 'Enter'){
                                     e.currentTarget.click()
                                 }
@@ -301,7 +301,7 @@
                             }}>
                                 <MenuIcon size={18}/>
                             </div>
-                            <div role="button" tabindex="0" onkeydown={(e) => {
+                            <div role="button" aria-label="Rename" tabindex="0" onkeydown={(e) => {
                                 if(e.key === 'Enter'){
                                     e.currentTarget.click()
                                 }
@@ -310,7 +310,7 @@
                             }}>
                                 <PencilIcon size={18}/>
                             </div>
-                            <div role="button" tabindex="0" onkeydown={(e) => {
+                            <div role="button" aria-label="Export" tabindex="0" onkeydown={(e) => {
                                 if(e.key === 'Enter'){
                                     e.currentTarget.click()
                                 }
@@ -320,7 +320,7 @@
                             }}>
                                 <DownloadIcon size={18}/>
                             </div>
-                            <div role="button" tabindex="0" onkeydown={(e) => {
+                            <div role="button" aria-label="Delete" tabindex="0" onkeydown={(e) => {
                                 if(e.key === 'Enter'){
                                     e.currentTarget.click()
                                 }
@@ -367,7 +367,7 @@
                     <span>{chat.name}</span>
                 {/if}
                 <div class="grow flex justify-end">
-                    <div role="button" tabindex="0" onkeydown={(e) => {
+                    <div role="button" aria-label="Folder options" tabindex="0" onkeydown={(e) => {
                         if(e.key === 'Enter'){
                             e.currentTarget.click()
                         }
@@ -413,7 +413,7 @@
                     }}>
                         <MenuIcon size={18}/>
                     </div>
-                    <div role="button" tabindex="0" onkeydown={(e) => {
+                    <div role="button" aria-label="Rename" tabindex="0" onkeydown={(e) => {
                         if(e.key === 'Enter'){
                             e.currentTarget.click()
                         }
@@ -422,7 +422,7 @@
                     }}>
                         <PencilIcon size={18}/>
                     </div>
-                    <div role="button" tabindex="0" onkeydown={(e) => {
+                    <div role="button" aria-label="Export" tabindex="0" onkeydown={(e) => {
                         if(e.key === 'Enter'){
                             e.currentTarget.click()
                         }
@@ -432,7 +432,7 @@
                     }}>
                         <DownloadIcon size={18}/>
                     </div>
-                    <div role="button" tabindex="0" onkeydown={(e) => {
+                    <div role="button" aria-label="Delete" tabindex="0" onkeydown={(e) => {
                         if(e.key === 'Enter'){
                             e.currentTarget.click()
                         }
@@ -463,22 +463,22 @@
 
     <div class="border-t border-selected mt-2">
         <div class="flex mt-2 ml-2 items-center">
-            <button class="text-textcolor2 hover:text-green-500 mr-2 cursor-pointer" onclick={() => {
+            <button aria-label="Export all chats" class="text-textcolor2 hover:text-green-500 mr-2 cursor-pointer" onclick={() => {
                 exportAllChats()
             }}>
                 <DownloadIcon size={18}/>
             </button>
-            <button class="text-textcolor2 hover:text-green-500 mr-2 cursor-pointer" onclick={() => {
+            <button aria-label="Import chat" class="text-textcolor2 hover:text-green-500 mr-2 cursor-pointer" onclick={() => {
                 importChat()
             }}>
                 <HardDriveUploadIcon size={18}/>
             </button>
-            <button class="text-textcolor2 hover:text-green-500 mr-2 cursor-pointer" onclick={() => {
+            <button aria-label="Edit chats" class="text-textcolor2 hover:text-green-500 mr-2 cursor-pointer" onclick={() => {
                 editMode = !editMode
             }}>
                 <PencilIcon size={18}/>
             </button>
-            <button class="text-textcolor2 hover:text-green-500 mr-2 cursor-pointer" onclick={() => {
+            <button aria-label="Branches" class="text-textcolor2 hover:text-green-500 mr-2 cursor-pointer" onclick={() => {
                 alertStore.set({
                   type: "branches",
                   msg: ""
@@ -486,12 +486,12 @@
             }}>
                 <SplitIcon size={18}/>
             </button>
-            <button class="text-textcolor2 hover:text-green-500 mr-2 cursor-pointer" onclick={() => {
+            <button aria-label="Bookmarks" class="text-textcolor2 hover:text-green-500 mr-2 cursor-pointer" onclick={() => {
                 $bookmarkListOpen = true;
             }}>
                 <BookmarkCheckIcon size={18}/>
             </button>
-            <button class="ml-auto text-textcolor2 hover:text-green-500 mr-2 cursor-pointer" onclick={() => {
+            <button aria-label="New folder" class="ml-auto text-textcolor2 hover:text-green-500 mr-2 cursor-pointer" onclick={() => {
                 if (!chara.chatFolders) {
                     chara.chatFolders = []
                 }

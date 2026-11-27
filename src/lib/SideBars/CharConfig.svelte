@@ -248,28 +248,28 @@
 
 {#if licensed !== 'private' && !$MobileGUI}
     <div class="flex mb-2 risu-charconfig-tabs" class:gap-2={iconButtonSize === 24} class:gap-1={iconButtonSize < 24}>
-        <button class={$CharConfigSubMenu === 0 ? 'text-textcolor ' : 'text-textcolor2'} onclick={() => {$CharConfigSubMenu = 0}}>
+        <button aria-label={language.basicInfo} class={$CharConfigSubMenu === 0 ? 'text-textcolor ' : 'text-textcolor2'} onclick={() => {$CharConfigSubMenu = 0}}>
             <UserIcon size={iconButtonSize} />
         </button>
-        <button class={$CharConfigSubMenu === 1 ? 'text-textcolor' : 'text-textcolor2'} onclick={() => {$CharConfigSubMenu = 1}}>
+        <button aria-label={language.characterDisplay} class={$CharConfigSubMenu === 1 ? 'text-textcolor' : 'text-textcolor2'} onclick={() => {$CharConfigSubMenu = 1}}>
             <SmileIcon size={iconButtonSize} />
         </button>
-        <button class={$CharConfigSubMenu === 3 ? 'text-textcolor' : 'text-textcolor2'} onclick={() => {$CharConfigSubMenu = 3}}>
+        <button aria-label={language.loreBook} class={$CharConfigSubMenu === 3 ? 'text-textcolor' : 'text-textcolor2'} onclick={() => {$CharConfigSubMenu = 3}}>
             <BookIcon size={iconButtonSize} />
         </button>
         {#if DBState.db.characters[$selectedCharID].type === 'character'}
-            <button class={$CharConfigSubMenu === 5 ? 'text-textcolor' : 'text-textcolor2'} onclick={() => {$CharConfigSubMenu = 5}}>
+            <button aria-label="TTS" class={$CharConfigSubMenu === 5 ? 'text-textcolor' : 'text-textcolor2'} onclick={() => {$CharConfigSubMenu = 5}}>
                 <Volume2Icon size={iconButtonSize} />
             </button>
-            <button class={$CharConfigSubMenu === 4 ? 'text-textcolor' : 'text-textcolor2'} onclick={() => {$CharConfigSubMenu = 4}}>
+            <button aria-label={language.scripts} class={$CharConfigSubMenu === 4 ? 'text-textcolor' : 'text-textcolor2'} onclick={() => {$CharConfigSubMenu = 4}}>
                 <Braces size={iconButtonSize} />
             </button>
         {/if}
-        <button class={$CharConfigSubMenu === 2 ? 'text-textcolor' : 'text-textcolor2'} onclick={() => {$CharConfigSubMenu = 2}}>
+        <button aria-label={language.advanced} class={$CharConfigSubMenu === 2 ? 'text-textcolor' : 'text-textcolor2'} onclick={() => {$CharConfigSubMenu = 2}}>
             <ActivityIcon size={iconButtonSize} />
         </button>
         {#if DBState.db.characters[$selectedCharID].type === 'character'}
-            <button class={$CharConfigSubMenu === 6 ? 'text-textcolor' : 'text-textcolor2'} onclick={() => {$CharConfigSubMenu = 6}}>
+            <button aria-label="Share character" class={$CharConfigSubMenu === 6 ? 'text-textcolor' : 'text-textcolor2'} onclick={() => {$CharConfigSubMenu = 6}}>
                 <Share2Icon size={iconButtonSize} />
             </button>
         {/if}
@@ -299,20 +299,20 @@
                 <div class="text-center">{language.active}</div>
                 {#each (DBState.db.characters[$selectedCharID] as groupChat).characters as char, i}
                     {#await getCharImage(findCharacterbyId(char).image, 'css')}
-                        <BarIcon onClick={() => {
+                        <BarIcon label={`Remove ${findCharacterbyId(char).name} from group`} onClick={() => {
                             rmCharFromGroup(i)
                         }}>
                             <User/>
                         </BarIcon>
                     {:then im} 
-                        <BarIcon onClick={() => {
+                        <BarIcon label={`Remove ${findCharacterbyId(char).name} from group`} onClick={() => {
                             rmCharFromGroup(i)
                         }} additionalStyle={im} />
                     {/await}
                     <div class="flex items-center px-2 py-3">
                         {#each [1,2,3,4,5,6] as barIndex}
                             <button class="bg-selected h-full flex-1 border-r-bgcolor border-r risu-talk-bar" 
-                                aria-labelledby="loading"
+                                aria-label={`Set talkativeness to ${barIndex} of 6`}
                                 class:bg-green-500={(DBState.db.characters[$selectedCharID] as groupChat).characterTalks[i] >= (1 / 6 * barIndex)}
                                 class:bg-selected={(DBState.db.characters[$selectedCharID] as groupChat).characterTalks[i] < (1 / 6 * barIndex)}
                                 class:rounded-l-lg={barIndex === 1}
@@ -332,7 +332,7 @@
             {/if}
         </div>
         <div class="text-textcolor2 mt-1 flex mb-6 risu-icon-row">
-            <button onclick={addGroupChar} class="hover:text-textcolor cursor-pointer">
+            <button aria-label="Add character to group" onclick={addGroupChar} class="hover:text-textcolor cursor-pointer">
                 <PlusIcon />
             </button>
         </div>
@@ -373,12 +373,12 @@
         }} class="p-2 flex-1" class:bg-selected={viewSubMenu === 0}>
             <span>{DBState.db.characters[$selectedCharID].type !== 'group' ? language.charIcon : language.groupIcon}</span>
         </button>
-        <button onclick={() => {
+        <button aria-label={language.viewScreen} onclick={() => {
             viewSubMenu = 1
         }} class="p2 flex-1 border-r border-l border-selected" class:bg-selected={viewSubMenu === 1}>
             <span>{language.viewScreen}</span>
         </button>
-        <button onclick={() => {
+        <button aria-label={language.additionalAssets} onclick={() => {
             viewSubMenu = 2
         }} class="p-2 flex-1" class:bg-selected={viewSubMenu === 2}>
             <span>{language.additionalAssets}</span>
@@ -387,7 +387,7 @@
 
     {#if viewSubMenu === 0}
         {#if DBState.db.characters[$selectedCharID].type === 'group'}
-            <button onclick={async () => {await selectCharImg($selectedCharID)}}>
+            <button aria-label="Change group icon" onclick={async () => {await selectCharImg($selectedCharID)}}>
                 {#await getCharImage(DBState.db.characters[$selectedCharID].image, 'css')}
                     <div class="rounded-md h-24 w-24 shadow-lg bg-textcolor2 cursor-pointer ring-3 risu-icon-tile"></div>
                 {:then im}
@@ -397,7 +397,7 @@
         {:else}
             <div class="p-2 border-darkborderc border rounded-md flex flex-wrap gap-2 risu-panel">
                 {#if DBState.db.characters[$selectedCharID].image !== '' && DBState.db.characters[$selectedCharID].image}
-                    <button onclick={() => {
+                    <button aria-label={iconRemoveMode ? "Remove character icon" : "Character icon"} onclick={() => {
                         if(
                             DBState.db.characters[$selectedCharID].type === 'character' &&
                             DBState.db.characters[$selectedCharID].image !== '' &&
@@ -427,7 +427,7 @@
                 {/if}
                 {#if (DBState.db.characters[$selectedCharID] as character).ccAssets}
                     {#each (DBState.db.characters[$selectedCharID] as character).ccAssets as assets, i}
-                        <button onclick={async () => {
+                        <button aria-label={`Select character icon ${i + 1}`} onclick={async () => {
                             if(!iconRemoveMode){
                                 changeCharImage($selectedCharID, i)
                             }
@@ -450,7 +450,7 @@
                         </button>
                     {/each}
                 {/if}
-                <button onclick={async () => {await selectCharImg($selectedCharID);}}>
+                <button aria-label="Add character icon" onclick={async () => {await selectCharImg($selectedCharID);}}>
                     <div
                         class="rounded-md h-24 w-24 cursor-pointer border-darkborderc border border-dashed flex justify-center items-center hover:border-blue-500 risu-icon-add"
                         style={(DBState.db.characters[$selectedCharID] as character).largePortrait ? 'height: 10.66rem;' : ''}
@@ -460,7 +460,7 @@
                 </button>
             </div>
             <div class="flex w-full items-end justify-end mt-2 risu-icon-row">
-                <button class={iconRemoveMode ? "text-red-500" : "text-textcolor2 hover:text-textcolor"} onclick={() => {
+                <button aria-label={iconRemoveMode ? "Cancel icon removal" : "Remove character icons"} class={iconRemoveMode ? "text-red-500" : "text-textcolor2 hover:text-textcolor"} onclick={() => {
                     iconRemoveMode = !iconRemoveMode
                 }}>
                     <TrashIcon size="18" />
@@ -533,7 +533,7 @@
                                     <TextInput marginBottom size='lg' bind:value={DBState.db.characters[$selectedCharID].emotionImages[i][0]} />
                                 </td>
                                 <td>
-                                    <button class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
+                                    <button aria-label="Delete" class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
                                         rmCharEmotion($selectedCharID,i)
                                     }}><TrashIcon /></button>
                                 </td>
@@ -548,7 +548,7 @@
 
             <div class="text-textcolor2 hover:text-textcolor mt-2 flex risu-icon-row">
                 {#if !$addingEmotion}
-                    <button class="cursor-pointer hover:text-green-500" onclick={() => {addCharEmotion($selectedCharID)}}>
+                    <button aria-label="Add" class="cursor-pointer hover:text-green-500" onclick={() => {addCharEmotion($selectedCharID)}}>
                         <PlusIcon />
                     </button>
                 {:else}
@@ -607,7 +607,7 @@
                     <tr>
                         <th class="font-medium">{language.value}</th>
                         <th class="font-medium cursor-pointer w-10">
-                            <button class="hover:text-green-500" onclick={async () => {
+                            <button aria-label="Add" class="hover:text-green-500" onclick={async () => {
                                 if(DBState.db.characters[$selectedCharID].type === 'character'){
                                     const da = await selectMultipleFile(['png', 'webp', 'mp4', 'mp3', 'gif', 'jpeg', 'jpg', 'ttf', 'otf', 'css', 'webm', 'woff', 'woff2', 'svg', 'avif'])
                                     DBState.db.characters[$selectedCharID].additionalAssets = DBState.db.characters[$selectedCharID].additionalAssets ?? []
@@ -650,7 +650,7 @@
                                 </td>
                                 
                                 <th class="font-medium cursor-pointer w-10">
-                                    <button class="hover:text-blue-500" onclick={() => {
+                                    <button aria-label="Delete" class="hover:text-blue-500" onclick={() => {
                                         if(DBState.db.characters[$selectedCharID].type === 'character'){
                                             DBState.db.characters[$selectedCharID].chats[DBState.db.characters[$selectedCharID].chatPage].fmIndex = -1
                                             let additionalAssets = DBState.db.characters[$selectedCharID].additionalAssets
@@ -661,7 +661,7 @@
                                         <TrashIcon />
                                     </button>
                                     {#if DBState.db.useAdditionalAssetsPreview}
-                                        <button class="hover:text-blue-500" class:text-textcolor2={DBState.db.characters[$selectedCharID].prebuiltAssetExclude?.includes?.(assets[1])} onclick={() => {
+                                        <button aria-label={`Toggle asset ${assets[0]}`} class="hover:text-blue-500" class:text-textcolor2={DBState.db.characters[$selectedCharID].prebuiltAssetExclude?.includes?.(assets[1])} onclick={() => {
                                             DBState.db.characters[$selectedCharID].prebuiltAssetExclude ??= []
                                             if(DBState.db.characters[$selectedCharID].prebuiltAssetExclude.includes(assets[1])){
                                                 DBState.db.characters[$selectedCharID].prebuiltAssetExclude = DBState.db.characters[$selectedCharID].prebuiltAssetExclude.filter((e) => e !== assets[1])
@@ -702,7 +702,7 @@
         <span class="text-textcolor mt-4">{language.regexScript} <Help key="regexScript"/></span>
         <RegexList bind:value={DBState.db.characters[$selectedCharID].customscript} />
         <div class="text-textcolor2 mt-2 flex gap-2 risu-icon-row">
-            <button class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
+            <button aria-label="Add" class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
                 if(DBState.db.characters[$selectedCharID].type === 'character'){
                     let script = DBState.db.characters[$selectedCharID].customscript
                     script.push({
@@ -714,10 +714,10 @@
                     DBState.db.characters[$selectedCharID].customscript = script
                 }
             }}><PlusIcon /></button>
-            <button class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
+            <button aria-label="Export" class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
                 exportRegex(DBState.db.characters[$selectedCharID].customscript)
             }}><DownloadIcon /></button>
-            <button class="font-medium cursor-pointer hover:text-green-500" onclick={async () => {
+            <button aria-label="Import" class="font-medium cursor-pointer hover:text-green-500" onclick={async () => {
                 DBState.db.characters[$selectedCharID].customscript = await importRegex(DBState.db.characters[$selectedCharID].customscript)
             }}><HardDriveUploadIcon /></button>
         </div>
@@ -1081,7 +1081,7 @@
                 <th class="font-medium w-1/2">Bias</th>
                 <th class="font-medium w-1/3">{language.value}</th>
                 <th>
-                    <button class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
+                    <button aria-label="Add" class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
                         if(DBState.db.characters[$selectedCharID].type === 'character'){
                             (DBState.db.characters[$selectedCharID] as character).bias.push(['', 0])
                         }
@@ -1103,7 +1103,7 @@
                         <NumberInput fullh fullwidth bind:value={(DBState.db.characters[$selectedCharID] as character).bias[i][1]} max={100} min={-100} />
                     </td>
                     <td>
-                        <button class="font-medium flex justify-center items-center w-full h-full cursor-pointer hover:text-green-500" onclick={() => {
+                        <button aria-label="Delete" class="font-medium flex justify-center items-center w-full h-full cursor-pointer hover:text-green-500" onclick={() => {
                             if(DBState.db.characters[$selectedCharID].type === 'character'){
                                 (DBState.db.characters[$selectedCharID] as character).bias.splice(i, 1)
                             }
@@ -1173,7 +1173,7 @@
                 <tr>
                     <th class="font-medium">{language.value}</th>
                     <th class="font-medium cursor-pointer w-8">
-                        <button class="hover:text-green-500" onclick={() => {
+                        <button aria-label="Add" class="hover:text-green-500" onclick={() => {
                             if(DBState.db.characters[$selectedCharID].type === 'character'){
                                 let alternateGreetings = DBState.db.characters[$selectedCharID].alternateGreetings
                                 alternateGreetings.push('')
@@ -1196,13 +1196,13 @@
                         </td>
                         <th class="font-medium cursor-pointer w-8">
                             <div class="flex flex-col items-center">
-                                <button class="hover:text-blue-500 p-1" onclick={() => moveAlternateGreetingUp(i)} disabled={i === 0}>
+                                <button aria-label="Move up" class="hover:text-blue-500 p-1" onclick={() => moveAlternateGreetingUp(i)} disabled={i === 0}>
                                     <ArrowUp size={16} />
                                 </button>
-                                <button class="hover:text-blue-500 p-1" onclick={() => moveAlternateGreetingDown(i)} disabled={i === DBState.db.characters[$selectedCharID].alternateGreetings.length - 1}>
+                                <button aria-label="Move down" class="hover:text-blue-500 p-1" onclick={() => moveAlternateGreetingDown(i)} disabled={i === DBState.db.characters[$selectedCharID].alternateGreetings.length - 1}>
                                     <ArrowDown size={16} />
                                 </button>
-                                <button class="hover:text-red-500 p-1" onclick={() => {
+                                <button aria-label="Delete" class="hover:text-red-500 p-1" onclick={() => {
                                     if(DBState.db.characters[$selectedCharID].type === 'character'){
                                         DBState.db.characters[$selectedCharID].chats[DBState.db.characters[$selectedCharID].chatPage].fmIndex = -1
                                         let alternateGreetings = DBState.db.characters[$selectedCharID].alternateGreetings

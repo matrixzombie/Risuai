@@ -34,7 +34,7 @@
         <h3 class="text-sm font-medium text-zinc-300">{language.hypaV3Modal.reSummarizeResult}</h3>
         <div class="flex items-center gap-2">
           <!-- Translate Button -->
-          <button
+          <button aria-label="Translate"
             class="p-2 text-zinc-400 hover:text-zinc-200 transition-colors {bulkResummaryState.isProcessing || !bulkResummaryState.result 
               ? 'opacity-50 cursor-not-allowed' 
               : ''}"
@@ -49,7 +49,7 @@
           </button>
           
           <!-- Reroll Button -->
-          <button
+          <button aria-label="Refresh"
             class="p-2 rounded transition-colors {bulkResummaryState.isProcessing 
               ? 'text-zinc-600 cursor-not-allowed' 
               : 'text-orange-400 hover:text-orange-300'}"
@@ -61,7 +61,7 @@
           </button>
           
           <!-- Apply Button -->
-          <button
+          <button aria-label="Confirm"
             class="p-2 rounded transition-colors {bulkResummaryState.isProcessing || !bulkResummaryState.result 
               ? 'text-zinc-600 cursor-not-allowed' 
               : 'text-green-400 hover:text-green-300'}"
@@ -73,7 +73,7 @@
           </button>
           
           <!-- Cancel Button -->
-          <button
+          <button aria-label="Close"
             class="p-2 rounded-sm transition-colors text-zinc-400 hover:text-zinc-200"
             onclick={onCancel}
             title={language.cancel}

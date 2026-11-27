@@ -438,7 +438,7 @@
     <!-- Buttons Container -->
     <div class="flex items-center gap-2">
       <!-- Translate Button -->
-      <button
+      <button aria-label="Translate summary"
         class="p-2 transition-colors text-zinc-400 hover:text-zinc-200"
         tabindex="-1"
         use:handleDualAction={{
@@ -450,7 +450,7 @@
       </button>
 
       <!-- Important Button -->
-      <button
+      <button aria-label="Star summary"
         class="p-2 transition-colors {summary.isImportant
           ? 'text-yellow-400 hover:text-yellow-300'
           : 'text-zinc-400 hover:text-zinc-200'}"
@@ -461,7 +461,7 @@
       </button>
 
       <!-- Reroll Button -->
-      <button
+      <button aria-label="Regenerate summary"
         class="p-2 transition-colors text-zinc-400 hover:text-zinc-200"
         tabindex="-1"
         disabled={isOrphan()}
@@ -471,7 +471,7 @@
       </button>
 
       <!-- Delete This Button -->
-      <button
+      <button aria-label="Delete summary"
         class="p-2 transition-colors text-zinc-400 hover:text-rose-300"
         tabindex="-1"
         onclick={async () => await deleteThis()}
@@ -480,7 +480,7 @@
       </button>
 
       <!-- Delete After Button -->
-      <button
+      <button aria-label="Split summary"
         class="p-2 transition-colors text-zinc-400 hover:text-rose-300"
         tabindex="-1"
         onclick={async () => await deleteAfter()}
@@ -531,7 +531,7 @@
         >
         <div class="flex items-center gap-2">
           <!-- Translate Rerolled Button -->
-          <button
+          <button aria-label="Translate summary"
             class="p-2 transition-colors text-zinc-400 hover:text-zinc-200"
             tabindex="-1"
             use:handleDualAction={{
@@ -543,7 +543,7 @@
           </button>
 
           <!-- Cancel Button -->
-          <button
+          <button aria-label="Cancel edit"
             class="p-2 transition-colors text-zinc-400 hover:text-zinc-200"
             tabindex="-1"
             onclick={cancelRerolled}
@@ -552,7 +552,7 @@
           </button>
 
           <!-- Apply Button -->
-          <button
+          <button aria-label="Save edit"
             class="p-2 transition-colors text-zinc-400 hover:text-rose-300"
             tabindex="-1"
             onclick={applyRerolled}
@@ -612,7 +612,7 @@
 
       <div class="flex items-center gap-2">
         <!-- Translate Message Button -->
-        <button
+        <button aria-label="Translate summary"
           class="p-2 transition-colors text-zinc-400 hover:text-zinc-200"
           tabindex="-1"
           use:handleDualAction={{

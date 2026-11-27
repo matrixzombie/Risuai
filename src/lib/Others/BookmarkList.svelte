@@ -134,6 +134,7 @@
                 <button 
                     class="text-textcolor2 hover:text-green-500" 
                     onclick={toggleExpandAll}
+                    aria-label={expandAll ? language.collapseAll : language.expandAll}
                     title={expandAll ? language.collapseAll : language.expandAll}
                 >
                     {#if expandAll}
@@ -142,7 +143,7 @@
                         <BookOpenCheckIcon size={20} />
                     {/if}   
                 </button>
-                <button class="text-textcolor2 hover:text-green-500" onclick={close}>
+                <button aria-label="Close" class="text-textcolor2 hover:text-green-500" onclick={close}>
                     <XIcon size={24}/>
                 </button>
             </div>
@@ -159,17 +160,18 @@
                             onclick={() => toggleExpand(msg.chatId)}
                             onkeydown={(e) => e.key === 'Enter' && toggleExpand(msg.chatId)}
                             role="button"
+                            aria-expanded={expandAll || expandedBookmarks.has(msg.chatId)}
                             tabindex="0"
                         >
                             <span class="grow text-left truncate">{chara.chats[chara.chatPage].bookmarkNames?.[msg.chatId] || msg.data.substring(0, 30) + '...'}</span>
                             <div class="shrink-0 flex items-center gap-2 ml-2">
-                                <button class="text-textcolor2 hover:text-blue-500" title={language.goToChat} onclick={(e) => { e.stopPropagation(); goToChat(msg.originalIndex); }}>
+                                <button aria-label={language.goToChat} class="text-textcolor2 hover:text-blue-500" title={language.goToChat} onclick={(e) => { e.stopPropagation(); goToChat(msg.originalIndex); }}>
                                     <ArrowRightIcon size={20} />
                                 </button>
-                                <button class="text-textcolor2 hover:text-green-500" onclick={(e) => { e.stopPropagation(); editName(msg.chatId); }}>
+                                <button aria-label="Rename bookmark" class="text-textcolor2 hover:text-green-500" onclick={(e) => { e.stopPropagation(); editName(msg.chatId); }}>
                                     <PencilIcon size={16} />
                                 </button>
-                                <button class="text-textcolor2 hover:text-red-500" onclick={(e) => { e.stopPropagation(); removeBookmark(msg.chatId); }}>
+                                <button aria-label="Delete bookmark" class="text-textcolor2 hover:text-red-500" onclick={(e) => { e.stopPropagation(); removeBookmark(msg.chatId); }}>
                                     <TrashIcon size={16} />
                                 </button>
                             </div>

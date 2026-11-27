@@ -10,7 +10,7 @@
     {#each list as n, i}
         <div class="w-full h-10 flex items-center">
             <span class="ml-2 grow">{language.formating[n]}</span>
-            <button class="mr-1" onclick={() => {
+            <button aria-label="Move up" class="mr-1" onclick={() => {
                 if(i !== 0){
                     let tempList = list
                     const temp = tempList[i]
@@ -26,7 +26,7 @@
                     list = tempList
                 }
             }}><ChevronUp /></button>
-            <button class="mr-1" onclick={() => {
+            <button aria-label="Move down" class="mr-1" onclick={() => {
                 if(i !== (list.length - 1)){
                     let tempList = list
                     const temp = tempList[i]

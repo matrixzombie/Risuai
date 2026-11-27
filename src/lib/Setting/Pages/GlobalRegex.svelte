@@ -10,7 +10,7 @@
 <h2 class="mb-2 text-2xl font-bold mt-2">{language.globalRegexScript} <Help key="regexScript" /></h2>
 <RegexList bind:value={DBState.db.globalscript} />
 <div class="text-textcolor2 mt-2 flex gap-2">
-    <button class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
+    <button aria-label="Add" class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
         let script = DBState.db.globalscript
         script.push({
             comment: "",
@@ -20,10 +20,10 @@
         })
         DBState.db.globalscript = script
     }}><PlusIcon /></button>
-    <button class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
+    <button aria-label="Export" class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
         exportRegex()
     }}><DownloadIcon /></button>
-    <button class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
+    <button aria-label="Import" class="font-medium cursor-pointer hover:text-green-500" onclick={() => {
         importRegex()
     }}><HardDriveUploadIcon /></button>
 </div>

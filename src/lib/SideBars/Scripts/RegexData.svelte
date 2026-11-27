@@ -94,7 +94,7 @@ interface Props {
         }}>
             <span>{value.comment.length === 0 ? 'Unnamed Script' : value.comment}</span>
         </button>
-        <button class="valuer" onclick={async () => {
+        <button aria-label="Close" class="valuer" onclick={async () => {
             const d = await alertConfirm(language.removeConfirm + value.comment)
             if(d){
                 if(!open){

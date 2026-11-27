@@ -26,7 +26,7 @@
     }}>
         {language.character}
     </button>
-    <button class:text-textcolor={$MobileSideBar === 3} onclick={() => {
+    <button aria-label="Developer tools" class:text-textcolor={$MobileSideBar === 3} onclick={() => {
         $MobileSideBar = 3
     }}>
         <WrenchIcon size={18} />

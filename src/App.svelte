@@ -168,16 +168,16 @@
                         }}>
                             <textarea class="absolute top-0 left-0 w-full placeholder-[#bbbbbb] rounded-3xl h-full p-4 bg-transparent resize-none" placeholder="Ask me"></textarea>
                             <div class="absolute bottom-2 left-4 flex gap-1.5">
-                                <button class="p-2 rounded-full border border-[#bbbbbb30]">
+                                <button aria-label="Add attachment" class="p-2 rounded-full border border-[#bbbbbb30]">
                                     <PlusIcon size={18} color="#bbbbbb" />
                                 </button>
-                                <button class="p-2 rounded-full border border-[#bbbbbb30]">
+                                <button aria-label="Web search" class="p-2 rounded-full border border-[#bbbbbb30]">
                                     <GlobeIcon size={18} color="#bbbbbb" />
                                 </button>
                                 
                             </div>
                             <div class="absolute bottom-2 right-4 flex">
-                                <button class="p-2 rounded-full bg-[#bbbbbb]">
+                                <button aria-label="Send" class="p-2 rounded-full bg-[#bbbbbb]">
                                     <ArrowUpIcon size={18} color="#00000080" />
                                 </button>
                             </div>

@@ -60,7 +60,7 @@
                     {/if}
                 </div>
 
-                <button class={{
+                <button aria-label="Pin sidebar" class={{
                     "ml-2": true,
                     "text-textcolor2": !bindedPersona,
                     "text-textcolor": bindedPersona

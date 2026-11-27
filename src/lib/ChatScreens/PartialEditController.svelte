@@ -113,13 +113,13 @@
         const wrapper = document.createElement('div');
         wrapper.className = className;
         wrapper.innerHTML = `
-            <button type="button" class="partial-edit-btn partial-edit-btn-edit">
+            <button type="button" aria-label="Edit selection" class="partial-edit-btn partial-edit-btn-edit">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
                     <path d="m15 5 4 4"/>
                 </svg>
             </button>
-            <button type="button" class="partial-edit-btn partial-edit-btn-delete">
+            <button type="button" aria-label="Delete selection" class="partial-edit-btn partial-edit-btn-delete">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 6h18"/>
                     <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
@@ -675,7 +675,7 @@
                 {/each}
             </div>
             <div class="partial-edit-buttons">
-                <button
+                <button aria-label={language.cancel}
                     type="button"
                     class="partial-edit-cancel-btn"
                     onclick={cancelMatchSelection}
@@ -699,7 +699,7 @@
             </div>
             <p class="partial-match-failed-message">{language.partialEdit.matchFailedMessage}</p>
             <div class="partial-edit-buttons">
-                <button
+                <button aria-label={language.confirm}
                     type="button"
                     class="partial-edit-save-btn"
                     onclick={() => showMatchFailedModal = false}
@@ -734,7 +734,7 @@
                 {matchingState.selectedRange ? matchingState.sourceData.slice(matchingState.selectedRange.start, matchingState.selectedRange.end).slice(0, 200) : ''}{matchingState.selectedRange && matchingState.sourceData.slice(matchingState.selectedRange.start, matchingState.selectedRange.end).length > 200 ? '...' : ''}
             </div>
             <div class="partial-edit-buttons">
-                <button
+                <button aria-label={language.partialEdit.deleteYes}
                     type="button"
                     class="partial-delete-confirm-btn"
                     onclick={handleConfirmDelete}
@@ -742,7 +742,7 @@
                     <CheckIcon size={14} />
                     <span>{language.partialEdit.deleteYes}</span>
                 </button>
-                <button
+                <button aria-label={language.partialEdit.deleteNo}
                     type="button"
                     class="partial-edit-cancel-btn"
                     onclick={handleCancelDelete}
@@ -789,7 +789,7 @@
                 style:line-height="{(DBState.db.lineHeight ?? 1.25) * (DBState.db.zoomsize / 100)}rem"
             ></textarea>
             <div class="partial-edit-buttons">
-                <button
+                <button aria-label={language.partialEdit.save}
                     type="button"
                     class="partial-edit-save-btn"
                     onclick={handleSave}
@@ -798,7 +798,7 @@
                     <CheckIcon size={14} />
                     <span>{language.partialEdit.save}</span>
                 </button>
-                <button
+                <button aria-label={language.partialEdit.cancel}
                     type="button"
                     class="partial-edit-cancel-btn"
                     onclick={handleCancel}

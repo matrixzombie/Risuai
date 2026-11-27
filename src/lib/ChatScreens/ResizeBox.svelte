@@ -86,7 +86,7 @@
 <div class="box bg-darkbg/70" bind:this="{box}" style="width: {$ViewBoxsize.width}px; height: {$ViewBoxsize.height}px;">
     <!-- Your content here -->
     <TransitionImage classType='risu' src={getEmotion(DBState.db, $CharEmotion, 'plain')}/>
-    <div role="button" tabindex="0"
+    <div role="button" aria-label="Resize" tabindex="0"
       class="resize-handle"
       onmousedown={handleStart}
       onmouseup={handleEnd}
