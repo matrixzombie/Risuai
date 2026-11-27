@@ -520,7 +520,7 @@ export async function characterURLImport() {
         return
     }
     if(hash.startsWith('#share_character')){
-        const data = await fetch("/sw/share/character")
+        const data = await fetch(`${import.meta.env.BASE_URL}sw/share/character`)
         if(data.status !== 200){
             return
         }
@@ -531,7 +531,7 @@ export async function characterURLImport() {
         })
     }
     if(hash.startsWith('#share_module')){
-        const data = await fetch("/sw/share/module")
+        const data = await fetch(`${import.meta.env.BASE_URL}sw/share/module`)
         if(data.status !== 200){
             return
         }
@@ -544,7 +544,7 @@ export async function characterURLImport() {
         settingsOpen.set(true)
     }
     if(hash.startsWith('#share_preset')){
-        const data = await fetch("/sw/share/preset")
+        const data = await fetch(`${import.meta.env.BASE_URL}sw/share/preset`)
         if(data.status !== 200){
             return
         }
@@ -727,7 +727,7 @@ export async function exportChar(charaID:number):Promise<string> {
     }
 
     if(!char.image){
-        const res = await fetch('/none.webp')
+        const res = await fetch(`${import.meta.env.BASE_URL}none.webp`)
         const data = new Uint8Array(await res.arrayBuffer())
         char.image = await saveAsset(data)
     }
@@ -760,7 +760,7 @@ async function readCardExportImage(image?: string) {
         }
     }
 
-    const res = await fetch('/none.webp')
+    const res = await fetch(`${import.meta.env.BASE_URL}none.webp`)
     if(!res.ok){
         throw new Error(`Failed to load fallback character image: ${res.status} ${res.statusText}`)
     }

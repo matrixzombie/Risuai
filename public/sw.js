@@ -2,6 +2,10 @@
 
 self.addEventListener('fetch', (event) => {
     const url = new URL(event.request.url)
+    const scopePath = new URL(self.registration.scope).pathname
+    if(url.pathname.startsWith(scopePath)){
+        url.pathname = '/' + url.pathname.slice(scopePath.length)
+    }
     const path = url.pathname.split('/')
     if(path[1] === 'sw'){
         try {
@@ -49,19 +53,19 @@ self.addEventListener('fetch', (event) => {
                         if(character){
                             const buf = await character.arrayBuffer()
                             await registerCache(`/sw/share/character`, buf, true)
-                            return Response.redirect("/#share_character", 303)
+                            return Response.redirect(scopePath + "#share_character", 303)
                         }
                         if(preset){
                             const buf = await preset.arrayBuffer()
                             await registerCache(`/sw/share/preset`, buf, true)
-                            return Response.redirect("/#share_preset", 303)
+                            return Response.redirect(scopePath + "#share_preset", 303)
                         }
                         if(module){
                             const buf = await module.arrayBuffer()
                             await registerCache(`/sw/share/module`, buf, true)
-                            return Response.redirect("/#share_module", 303)
+                            return Response.redirect(scopePath + "#share_module", 303)
                         }
-                        return Response.redirect("/", 303)
+                        return Response.redirect(scopePath, 303)
 
                     })())
                     break

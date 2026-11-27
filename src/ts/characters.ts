@@ -57,7 +57,7 @@ export async function getCharImage(loc:string, type:'plain'|'css'|'contain'|'lgc
     // Return placeholder when hideAllImages is enabled
     if(db.hideAllImages){
         if(type === 'plain'){
-            return '/none.webp'
+            return `${import.meta.env.BASE_URL}none.webp`
         }
         return ''  // For CSS types, return empty to show default ? icon
     }

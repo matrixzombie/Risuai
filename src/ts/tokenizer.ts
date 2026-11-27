@@ -255,7 +255,7 @@ async function gemmaTokenize(text:string) {
     if(!gemmaTokenizer){
         const {GemmaTokenizer} = await import('@huggingface/transformers')
         gemmaTokenizer = new GemmaTokenizer(
-            await (await fetch("/token/llama/llama3.json")
+            await (await fetch(import.meta.env.BASE_URL + "token/llama/llama3.json")
         ).json(), {})
     }
     return gemmaTokenizer.encode(text)
@@ -320,63 +320,63 @@ async function tokenizeWebTokenizers(text:string, type:tokenizerType) {
         switch(type){
             case "novellist":
                 tokenizersTokenizer = await webTokenizer.Tokenizer.fromSentencePiece(
-                    await (await fetch("/token/trin/spiece.model")
+                    await (await fetch(import.meta.env.BASE_URL + "token/trin/spiece.model")
                 ).arrayBuffer())
                 break
             case "claude":
                 tokenizersTokenizer = await webTokenizer.Tokenizer.fromJSON(
-                    await (await fetch("/token/claude/claude.json")
+                    await (await fetch(import.meta.env.BASE_URL + "token/claude/claude.json")
                 ).arrayBuffer())
                 break
             case 'llama3':
                 tokenizersTokenizer = await webTokenizer.Tokenizer.fromJSON(
-                    await (await fetch("/token/llama/llama3.json")
+                    await (await fetch(import.meta.env.BASE_URL + "token/llama/llama3.json")
                 ).arrayBuffer())
                 break
             case 'cohere':
                 tokenizersTokenizer = await webTokenizer.Tokenizer.fromJSON(
-                    await (await fetch("/token/cohere/tokenizer.json")
+                    await (await fetch(import.meta.env.BASE_URL + "token/cohere/tokenizer.json")
                 ).arrayBuffer())
                 break
             case 'novelai':
                 tokenizersTokenizer = await webTokenizer.Tokenizer.fromSentencePiece(
-                    await (await fetch("/token/nai/nerdstash_v2.model")
+                    await (await fetch(import.meta.env.BASE_URL + "token/nai/nerdstash_v2.model")
                 ).arrayBuffer())
                 
                 break
             case 'llama':
                 tokenizersTokenizer = await webTokenizer.Tokenizer.fromSentencePiece(
-                    await (await fetch("/token/llama/llama.model")
+                    await (await fetch(import.meta.env.BASE_URL + "token/llama/llama.model")
                 ).arrayBuffer())
                 break
             case 'mistral':
                 tokenizersTokenizer = await webTokenizer.Tokenizer.fromSentencePiece(
-                    await (await fetch("/token/mistral/tokenizer.model")
+                    await (await fetch(import.meta.env.BASE_URL + "token/mistral/tokenizer.model")
                 ).arrayBuffer())
                 break
             case 'gemma':
                 tokenizersTokenizer = await webTokenizer.Tokenizer.fromSentencePiece(
-                    await (await fetch("/token/gemma/tokenizer.model")
+                    await (await fetch(import.meta.env.BASE_URL + "token/gemma/tokenizer.model")
                 ).arrayBuffer())
                 break
             case 'DeepSeek':
                 tokenizersTokenizer = await webTokenizer.Tokenizer.fromJSON(
-                    await (await fetch("/token/deepseek/tokenizer.json")
+                    await (await fetch(import.meta.env.BASE_URL + "token/deepseek/tokenizer.json")
                 ).arrayBuffer())
                 break
             case 'DeepSeekV4':
                 tokenizersTokenizer = await webTokenizer.Tokenizer.fromJSON(
-                    await (await fetch("/token/deepseek/v4/tokenizer.json")
+                    await (await fetch(import.meta.env.BASE_URL + "token/deepseek/v4/tokenizer.json")
                 ).arrayBuffer())
                 break
             case 'GLM4':
                 tokenizersTokenizer = await webTokenizer.Tokenizer.fromJSON(
-                    await (await fetch("/token/glm4/tokenizer.json")
+                    await (await fetch(import.meta.env.BASE_URL + "token/glm4/tokenizer.json")
                 ).arrayBuffer())
                 break
             case 'GLM5':
                 tokenizersTokenizer = await webTokenizer.Tokenizer.fromJSON(
-                    await (await fetch("/token/glm5/tokenizer.json")
+                    await (await fetch(import.meta.env.BASE_URL + "token/glm5/tokenizer.json")
                 ).arrayBuffer())
                 break
 

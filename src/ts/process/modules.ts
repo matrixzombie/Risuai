@@ -41,7 +41,7 @@ export async function exportModule(module:RisuModule, arg:{
 
     const char = convertModuleToCharacter(module)
     if(!char.image){
-        const res = await fetch('/none.webp')
+        const res = await fetch(`${import.meta.env.BASE_URL}none.webp`)
         const data = new Uint8Array(await res.arrayBuffer())
         char.image = await saveAsset(data)
         char.extentions ??= {}

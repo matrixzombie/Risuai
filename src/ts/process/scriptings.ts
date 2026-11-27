@@ -1234,7 +1234,7 @@ async function makeLuaFactory(){
         let code = ''
         for(let i = 0; i < 3; i++){
             try {
-                const res = await fetch('/lua/' + name)
+                const res = await fetch(import.meta.env.BASE_URL + 'lua/' + name)
                 if(res.status >= 200 && res.status < 300){
                     code = await res.text()
                     break

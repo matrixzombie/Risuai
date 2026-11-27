@@ -144,21 +144,21 @@ export async function getFileSrc(loc: string) {
                 fileCache.origin.push(loc)
                 fileCache.res.push('loading')
                 try {
-                    const hasCache: boolean = (await (await fetch("/sw/check/" + encoded)).json()).able
+                    const hasCache: boolean = (await (await fetch(import.meta.env.BASE_URL + "sw/check/" + encoded)).json()).able
                     if (hasCache) {
                         fileCache.res[ind] = 'done'
-                        return "/sw/img/" + encoded
+                        return import.meta.env.BASE_URL + "sw/img/" + encoded
                     }
                     else {
                         const f: Uint8Array = await forageStorage.getItem(loc) as unknown as Uint8Array
-                        await fetch("/sw/register/" + encoded, {
+                        await fetch(import.meta.env.BASE_URL + "sw/register/" + encoded, {
                             method: "POST",
                             body: f as any
                         })
                         fileCache.res[ind] = 'done'
                         await sleep(10)
                     }
-                    return "/sw/img/" + encoded
+                    return import.meta.env.BASE_URL + "sw/img/" + encoded
                 } catch (error) {
 
                 }
@@ -170,7 +170,7 @@ export async function getFileSrc(loc: string) {
                         await sleep(10)
                     }
                 }
-                return "/sw/img/" + encoded
+                return import.meta.env.BASE_URL + "sw/img/" + encoded
             }
         }
         else {
